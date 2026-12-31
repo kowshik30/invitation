@@ -14,7 +14,9 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   await page.getByRole('button', { name: 'Switch to English' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('R. Gowshik')
-  await expect(page.getByRole('heading', { name: 'Our lifetime of love has begun' })).toBeVisible()
+  await expect(page.locator('.hero-weekday')).toHaveText('Friday')
+  await expect(page.locator('.hero-date')).toContainText('12 February 2027')
+  await expect(page.getByRole('heading', { name: 'Every moment, a little closer' })).toBeVisible()
   await expect(page.locator('#film,#gallery,#rsvp,#wishes,.music-button')).toHaveCount(0)
   const cards = page.locator('.event-card')
   await expect(cards).toHaveCount(2)
@@ -31,7 +33,7 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
     await cards.nth(i).getByRole('button', { name: 'Add to calendar' }).click()
     const file = await downloaded
     const text = await readFile((await file.path())!, 'utf8')
-    expect(text).toContain(`DTSTART;TZID=Asia/Kolkata:20260212T${i === 0 ? '040000' : '100000'}`)
+    expect(text).toContain(`DTSTART;TZID=Asia/Kolkata:20270212T${i === 0 ? '040000' : '100000'}`)
   }
   const wa = page.getByRole('link', { name: 'Share on WhatsApp' })
   expect(decodeURIComponent((await wa.getAttribute('href'))!)).toContain(
@@ -84,4 +86,40 @@ test('Tamil, reduced motion and accessibility', async ({ page }, testInfo) => {
   ).toEqual([])
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+test('countdown changes to a celebration after the 2027 ceremony', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-02-12T04:00:01+05:30') })
+  await page.addInitScript(() => {
+    sessionStorage.setItem('gk-opened', 'yes')
+    localStorage.setItem('gk-language', 'en')
+  })
+  await page.goto('./')
+  await expect(page.getByRole('heading', { name: 'Our lifetime of love has begun' })).toBeVisible()
+  await expect(page.getByRole('timer')).toHaveCount(0)
+})
+
+test('illustrated characters approach, unite and respect reduced motion', async ({
+  page,
+}, info) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem('gk-opened', 'yes')
+    localStorage.setItem('gk-language', 'en')
+  })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('./')
+  for (const name of ['groom', 'bride', 'together']) {
+    const image = page.locator(`.journey-${name}`)
+    await expect(image).toHaveAttribute('src', /images\/cinematic\/.*\.webp/)
+    await image.evaluate((el) => {
+      for (const animation of el.getAnimations()) animation.currentTime = 17999
+    })
+  }
+  await expect(page.locator('.journey-groom')).toHaveCSS('opacity', '0')
+  await expect(page.locator('.journey-bride')).toHaveCSS('opacity', '0')
+  await expect(page.locator('.journey-together')).toHaveCSS('opacity', '1')
+  await page.screenshot({ path: `test-results/cinematic-hero-${info.project.name}.png` })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.journey-groom')).toHaveCSS('display', 'none')
+  await expect(page.locator('.journey-together')).toHaveCSS('animation-name', 'none')
 })

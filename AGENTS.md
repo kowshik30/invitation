@@ -4,11 +4,11 @@
 
 Build an elegant, accessible bilingual static invitation for Gowshik and Kalai Selvi. React + TypeScript + Vite lives at repository root. Existing Flutter scaffolding is preserved and is independent of this site. Sections live in `src/sections`; shared UI in `src/components`; motion in `src/animations`; hooks, translations, configuration, styles and utilities each have their own directory.
 
-All personal information, media paths, integrations and feature flags belong in `src/config/wedding.config.ts`. Tamil is the default. Keep translations in separate `ta.ts` and `en.ts` files. Never invent family names, photographs or guest messages. Keep the exact supplied Maps links. The configured date is intentionally in the past; render the celebration state after its start.
+All personal information, media paths, integrations and feature flags belong in `src/config/wedding.config.ts`. Tamil is the default. Keep translations in separate `ta.ts` and `en.ts` files. Never invent family names, photographs or guest messages. Keep the exact supplied Maps links. The wedding is Friday, 12 February 2027 at 4 AM IST. Show a live countdown until its start, then a celebration state.
 
 ## Design
 
-Use warm white, palm-leaf ivory, antique gold, maroon and heritage green. Cormorant Garamond for English headings; Noto Serif Tamil for Tamil; Inter for supporting text. Generous space and fine ornamental lines; no unrelated wedding imagery or developer branding. Landscape is original SVG, not a photograph of a named venue. Default portraits are decorative initials, not invented people.
+Use royal emerald #103E35, deep forest #082920, royal maroon #781D38, antique gold #D4AF37, sunset orange #E87842 and silk ivory #F9E8C9. Deep jewel backgrounds dominate; gold headings and ivory text must remain readable. Cormorant Garamond for English headings; Noto Serif Tamil for Tamil; Inter for supporting text. Generous space and fine ornamental lines; no unrelated wedding imagery or developer branding. Use original imagegen cinematic anime artwork for the environment and consistent adult fictional couple. These illustrated characters are authorized by the redesign brief; they are not actual likenesses. Do not replace them with simple vector avatars. User photographs, when supplied, take precedence. Reference artwork identities for any new illustration.
 
 ## Coding and animation
 

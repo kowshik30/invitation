@@ -12,14 +12,14 @@ import {
 afterEach(() => vi.unstubAllGlobals())
 describe('Wedding dates and navigation', () => {
   it('uses the supplied date and exact two Maps links', () => {
-    expect(wedding.start).toBe('2026-02-12T04:00:00+05:30')
+    expect(wedding.start).toBe('2027-02-12T04:00:00+05:30')
     expect(wedding.events.map((e) => e.mapsUrl)).toEqual([
       'https://maps.app.goo.gl/cAY6J3yMAuRn9cvz6',
       'https://maps.app.goo.gl/ccYncVTjqq9KG3Lo8',
     ])
     expect(wedding.events.map((e) => new Date(e.start).toISOString())).toEqual([
-      '2026-02-11T22:30:00.000Z',
-      '2026-02-12T04:30:00.000Z',
+      '2027-02-11T22:30:00.000Z',
+      '2027-02-12T04:30:00.000Z',
     ])
   })
   it('handles positive, exact and elapsed countdown values', () => {
@@ -31,19 +31,20 @@ describe('Wedding dates and navigation', () => {
       done: true,
       values: [0, 0, 0, 0],
     })
-    expect(remaining(wedding.start, Date.parse('2027-01-01'))).toEqual({
+    expect(remaining(wedding.start, Date.parse('2028-01-01'))).toEqual({
       done: true,
       values: [0, 0, 0, 0],
     })
   })
   it('formats the wedding in India even when the viewer is in another timezone', () => {
-    expect(dateLabel(wedding.start, 'en')).toBe('12 February 2026')
+    expect(dateLabel(wedding.start, 'en')).toBe('12 February 2027')
+    expect(dateLabel(wedding.start, 'en', { weekday: 'long' })).toBe('Friday')
     expect(timeLabel(wedding.start, 'en')).toMatch(/4:00\s*am/i)
   })
   it('creates independent RFC5545 calendars with explicit India timezone', () => {
     const [ceremony, reception] = wedding.events.map(calendarContent)
-    expect(ceremony).toContain('DTSTART;TZID=Asia/Kolkata:20260212T040000')
-    expect(reception).toContain('DTSTART;TZID=Asia/Kolkata:20260212T100000')
+    expect(ceremony).toContain('DTSTART;TZID=Asia/Kolkata:20270212T040000')
+    expect(reception).toContain('DTSTART;TZID=Asia/Kolkata:20270212T100000')
     expect(ceremony).toContain('TZID:Asia/Kolkata')
     expect(ceremony).toContain('UID:ceremony-')
     expect(reception).toContain('UID:reception-')

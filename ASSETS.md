@@ -1,37 +1,58 @@
-# Asset register and replacement guide
+# Cinematic artwork, sources and replacement guide
 
-## Included assets
+## Original image generation
 
-| Path                                          | Use                                                                                              | Origin / rights                                                                                               |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `public/images/heritage-landscape.svg`        | Tamil countryside hero, three-branch Y road, distant stylized temple, conceptual wedding figures | Original vector artwork created for this project; no real-person likeness or actual venue representation      |
-| `public/images/heritage-landscape-static.svg` | Reduced-motion version of the hero                                                               | Static version of the same original artwork                                                                   |
-| `public/images/social-preview.svg`            | Editable social-card master                                                                      | Original typography and ornament composition                                                                  |
-| `public/images/social-preview.png`            | 1200 × 630 social sharing preview                                                                | Raster rendering of the original SVG                                                                          |
-| `public/images/favicon.svg`                   | GK tab icon                                                                                      | Original vector monogram                                                                                      |
-| Inline SVG in `Ornaments.tsx`                 | G & K seal, kolam, lotus, lamps                                                                  | Original decorative vector artwork                                                                            |
-| Fontsource packages in `package.json`         | Locally bundled Noto Serif Tamil, Cormorant Garamond, Inter                                      | SIL Open Font License; license files distributed in each npm package and copied into `public/fonts/*-OFL.txt` |
-| Lucide React package                          | Interface icons                                                                                  | ISC license in package                                                                                        |
+All seven final raster assets were created for this redesign with the **built-in image_gen tool**, using the user's requested semi-realistic cinematic anime direction. No external stock image, real couple photograph, venue photograph or copyrighted character reference was used. The characters are fictional adult Tamil wedding illustrations, not verified likenesses of Gowshik and Kalai Selvi. Future personalization should use the couple's authorized photographs as references.
 
-Bundled runtime library license notices are included in `public/licenses/`; font notices are in `public/fonts/`.
+The couple image established the identity reference. Individual groom and bride assets were generated from that reference with explicit preservation of faces, skin tones, hairstyles, silk garments, jewellery and style. The same handholding pair is reused in the hero and romantic section, preserving its exact identity. Both landscapes share an environment reference. Manual visual review checked consistent facial designs and attire, natural proportions and hands, the maroon saree/jasmine braid, and ivory silk/veshti/angavastram.
 
-No stock photographs, real venue photographs, personal photographs, music, video or fabricated guest content are included. Illustrative event artwork must never be described as an actual venue photograph. The original landscape contains small symbolic figures for the narrative; they do not depict the actual couple.
+Original PNGs are saved in `artwork/originals/`. Optimized, alpha-preserving WebP files live in `public/images/cinematic/`; local Pillow encoding was used only to resize/convert formats, not to redraw, retouch or remove backgrounds. No generated asset remains dependent on the temporary generation location. Full prompt specifications and reference relationships are recorded in [artwork/PROMPTS.md](artwork/PROMPTS.md).
 
-## Optional user-supplied assets
+| Final deployed path                             | Dimensions  | Approximate size | Use                                                                                                            |
+| ----------------------------------------------- | ----------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| `public/images/cinematic/couple.webp`           | 960 × 1280  | 296 KB           | Consistent full-body handholding couple; hero, romantic illustration and social card                           |
+| `public/images/cinematic/groom.webp`            | 800 × 1200  | 111 KB           | Groom approach character and architectural portrait                                                            |
+| `public/images/cinematic/bride.webp`            | 800 × 1200  | 172 KB           | Bride approach character and architectural portrait                                                            |
+| `public/images/cinematic/landscape.webp`        | 1672 × 941  | 428 KB           | Desktop sunrise, Tamil temple, fields and exactly three-branch Y road; illustrative ceremony banner            |
+| `public/images/cinematic/landscape-mobile.webp` | 1024 × 1536 | 360 KB           | Re-composed portrait landscape with centered Y road for phones                                                 |
+| `public/images/cinematic/opening.webp`          | 1672 × 941  | 156 KB           | Emerald silk, brass lamps, maroon flowers, jasmine and antique wood; opening and illustrative reception banner |
+| `public/images/cinematic/opening-mobile.webp`   | 1024 × 1536 | 177 KB           | Portrait silk-and-lamp opening, re-composed to keep lamps in view on phones                                    |
 
-| Configuration          | Suggested public path         | Recommended specification                                                                                              |
-| ---------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `groom.photo`          | `images/groom.webp`           | 800 × 1100, portrait; keep face in center                                                                              |
-| `bride.photo`          | `images/bride.webp`           | 800 × 1100, portrait                                                                                                   |
-| `events[0].image`      | `images/vayalur-temple.webp`  | 1200 × 700; actual temple photo with permission                                                                        |
-| `events[1].image`      | `images/aruna-mahal.webp`     | 1200 × 700; actual venue photo with permission                                                                         |
-| `media.gallery`        | `images/gallery-01.webp` etc. | 1600px longest side, under 250KB when possible; provide meaningful Tamil/English alt text                              |
-| `media.video`          | `videos/invitation.mp4`       | ~10 seconds, H.264 MP4 + AAC if audio; 1080p, 24/30fps, web optimized (`faststart`), ideally under 5MB                 |
-| `media.videoPoster`    | `images/film-poster.webp`     | 1600 × 900, under 200KB                                                                                                |
-| `media.music`          | `audio/instrumental.mp3`      | Original or authorized instrumental; MP3 128kbps, seamless loop, moderate loudness; veena/flute/violin/soft percussion |
-| `media.invitationCard` | `images/invitation-card.pdf`  | Actual ready-to-share invitation, preferably under 2MB                                                                 |
-| `sharing.previewImage` | `images/social-preview.png`   | PNG/JPEG 1200 × 630; social crawlers often do not accept SVG                                                           |
+Character PNGs preserve alpha, including the deliberately generated warm rim light. Gold architectural portrait frames and readable event/hero text are live HTML/CSS, not baked into the images. The romantic composition uses the same generated pair in a large, separately framed maroon scene. The manuscript remains interactive DOM layered over the generated opening environment.
 
-Place media in `public/`, then use relative paths without `/public/` in configuration. Local files must match case exactly. Set the associated feature flag and ensure alt text is correct. Empty paths leave the relevant section/control hidden. Configured but broken portraits use the initial placeholders; broken gallery images show an unavailable message; video and audio failures are communicated. Do not configure sample or broken URLs just to show a section.
+These temple and reception scenes are **illustrations**, never actual photographs of Vayalur Murugan Temple or Aruna Mahal. Optional licensed real venue photographs take precedence when configured.
 
-Before publication, record source, author, license and permission for every added image, video and recording here. Get the couple's approval before publishing personal media. No copyrighted film soundtrack is supplied or required. Self-host all assets to keep the site independent of third-party image/font services.
+## Supporting assets and licensing
+
+| Path                                         | Use / origin                                                                                                                                                                          |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public/images/social-preview.png`           | 1200 × 630 cinematic emerald/gold card with the correct 12 February 2027 date. Rendered by `scripts/render-social.mjs` from configuration, original artwork and local Cormorant font. |
+| `public/images/social-preview.svg`           | Lightweight emerald/gold typographic fallback. Date updated to 2027.                                                                                                                  |
+| `public/images/favicon.svg`                  | Original G & K seal in emerald/gold.                                                                                                                                                  |
+| Inline SVG in `src/components/Ornaments.tsx` | Original decorative monogram, lotus and kolam ornaments; no flat vector people are used.                                                                                              |
+| `artwork/legacy/*.svg`                       | Superseded first-design landscape sources, archived outside `public` and unused by the redesigned website.                                                                            |
+| `public/fonts/*-OFL.txt`                     | SIL Open Font License notices for locally bundled Cormorant Garamond, Noto Serif Tamil and Inter.                                                                                     |
+| `public/licenses/*-LICENSE.txt`              | Bundled runtime library license notices, including Lucide, React, Motion and QR code implementation.                                                                                  |
+
+The generated artwork follows the image-generation service's applicable output terms; it is original project artwork, not third-party stock claimed under an invented license. No soundtrack or musical composition was generated or added. Optional music/video/photo-gallery/response integrations remain unconfigured unless supplied by the user.
+
+## Replacing or personalizing assets
+
+All paths are centralized in `src/config/wedding.config.ts` under `artwork`. Keep image aspect ratios and alpha channels when replacing the illustrations. Use the original pair PNG as the identity reference for additional character poses. For real personalization, provide approved front-facing and three-quarter photos of each adult plus attire references, then explicitly preserve their natural features. Do not simply rename unrelated generated faces as verified likenesses.
+
+Set `groom.photo` / `bride.photo` for real portraits. They override generated character art; failed photos fall back to the matching illustration, then to initials if both sources fail. Photo paths remain empty by default. New photo content is not invented.
+
+| Optional configuration       | Suggested public path                    | Recommended specification                                                         |
+| ---------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
+| `groom.photo`, `bride.photo` | `images/groom.webp`, `images/bride.webp` | Portrait, 800 × 1100 or larger; central face                                      |
+| `events[0].image`            | `images/vayalur-temple.webp`             | Actual authorized temple photo, 1200 × 700                                        |
+| `events[1].image`            | `images/aruna-mahal.webp`                | Actual authorized hall photo, 1200 × 700                                          |
+| `media.gallery`              | `images/gallery-01.webp`                 | 1600px long edge, under 250 KB where practical; meaningful Tamil/English alt text |
+| `media.video`                | `videos/invitation.mp4`                  | H.264 MP4, ~10 seconds, 1080p, 24/30fps, faststart, preferably under 5 MB         |
+| `media.videoPoster`          | `images/film-poster.webp`                | 1600 × 900, under 200 KB                                                          |
+| `media.music`                | `audio/instrumental.mp3`                 | Original or authorized instrumental, MP3 128kbps, gentle loop, moderate level     |
+| `media.invitationCard`       | `images/invitation-card.pdf`             | Actual invitation document, preferably under 2 MB                                 |
+
+Use paths relative to `public`, with no `/public/` prefix. The site resolves the GitHub Pages base automatically. Gallery and film are hidden when unconfigured; media failures are communicated. For a new published URL or date, change configuration, run `npm run social-preview`, then rebuild. To publish a different preview image, change `sharing.previewImage`.
+
+Record source, author, rights/permission and subject consent here for every added real photograph, recording or film. No copyrighted film music is supplied or needed.

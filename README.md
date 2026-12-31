@@ -1,12 +1,12 @@
 # Gowshik & Kalai Selvi — A Tamil heritage wedding invitation
 
-A complete mobile-first invitation built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide. An interactive palm-leaf manuscript opens into an original illustrated Tamil landscape, a bilingual invitation, Thirukkural, couple introductions and the celebrations. Tamil is the default language. Fonts and all included illustrations are local.
+A complete mobile-first invitation built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide. A dark wooden palm-leaf manuscript opens into a cinematic Tamil sunrise, with consistent adult anime characters, emerald silk, gold typography, maroon celebrations, a bilingual invitation and Thirukkural. Tamil is the default language. Fonts and all included illustrations are local.
 
 The original Flutter starter is preserved in its existing directories. The web project runs from this repository's root and does not depend on Flutter.
 
 ## Get started
 
-Use Node.js 22.12+ and npm.
+Use Node.js 22.18+ and npm.
 
 ```sh
 npm install
@@ -31,7 +31,7 @@ The production files are in `dist`. Optional media browser tests also use FFmpeg
 
 Edit **`src/config/wedding.config.ts`**. It contains names in both languages, qualifications, parents, family details, dates, timezone, event venues, exact navigation links, social metadata, media and integration settings. Tamil spellings, particularly names and the reception location, should be verified by the family before publishing. Empty parents/family fields are hidden. Event `end` times are configurable estimates used only for calendars, initially 6 AM and 1 PM; confirm them before publishing.
 
-The specified date is **12 February 2026**. It has already passed, so the default countdown shows the celebration message. Future dates automatically display a ticking countdown. Use ISO timestamps with an explicit `+05:30` offset. Display and `.ics` downloads use `Asia/Kolkata` regardless of guest timezone.
+The specified date is **12 February 2027**. The live countdown now leads to Friday, 12 February 2027. After the ceremony begins it displays the celebration message. Use ISO timestamps with an explicit `+05:30` offset. Display and `.ics` downloads use `Asia/Kolkata` regardless of guest timezone.
 
 Use `src/translations/ta.ts` and `en.ts` for interface copy. Guests' language and music preferences are stored locally; the opening is remembered for the browser session. Private browsing storage errors are handled.
 
@@ -39,7 +39,7 @@ Use `src/translations/ta.ts` and `en.ts` for interface copy. Guests' language an
 
 See [ASSETS.md](ASSETS.md). Put files in `public/images`, `public/videos` or `public/audio`; configure paths relative to `public`, e.g. `images/groom.webp`. The site adds the correct deployment base. Keep paths empty until files are available.
 
-- Portraits fall back to decorative initials. Gallery and film are hidden when empty.
+- Original generated anime portraits are configured under `artwork`. Real portraits in `groom.photo` / `bride.photo` take precedence; failed photos fall back to the matching illustration, then initials. Gallery and film remain hidden when empty.
 - The gallery has a native fullscreen dialog, keyboard arrows and swipe controls.
 - Video uses native play/pause/fullscreen controls, loads near the viewport and pauses music during playback. Music resumes according to the guest's previous preference.
 - Music is optional, loops quietly, starts only following interaction and has a floating toggle. Configure only original or authorized instrumental audio. No music has been added.
@@ -60,7 +60,7 @@ For wishes, set `wishes.enabled`, `features.wishes` and `wishes.appsScriptUrl`. 
 
 ## GitHub Pages
 
-Configured for **https://kowshik30.github.io/wedding/** with Vite base `/wedding/`. The build regenerates HTML social metadata and the JavaScript-free fallback from configuration. The included 1200 × 630 PNG social card is local artwork; replace it if changing the couple's details. Edit `public/images/social-preview.svg` and run `npm run social-preview` to regenerate the PNG using local Chrome. Update `sharing.previewImage` if changing its path.
+Configured for **https://kowshik30.github.io/wedding/** with Vite base `/wedding/`. The build regenerates HTML social metadata and the JavaScript-free fallback from configuration. The included 1200 × 630 PNG social card is local artwork; replace it if changing the couple's details. Run `npm run social-preview` to regenerate the cinematic PNG from configuration and artwork using local Chrome. The lightweight SVG is a separate typographic fallback. Update `sharing.previewImage` if changing its path.
 
 1. Push the project to the `wedding` repository on the `main` branch.
 2. In repository Settings → Pages → Build and deployment, select **GitHub Actions**.

@@ -7,16 +7,28 @@ import { Divider, Lotus, Kolam } from '../components/Ornaments'
 function Portrait({ person, role }: { person: typeof wedding.groom; role: string }) {
   const { t, lang } = useLanguage()
   const [failed, setFailed] = useState(false)
+  const [photoFailed, setPhotoFailed] = useState(false)
+  const illustration = person === wedding.groom ? wedding.artwork.groom : wedding.artwork.bride
+  const source = (!photoFailed && person.photo) || illustration
   return (
     <article className="portrait-card">
       <div className="portrait-frame">
-        {person.photo && !failed ? (
-          <img
-            src={asset(person.photo)}
-            alt={person.name[lang]}
-            loading="lazy"
-            onError={() => setFailed(true)}
-          />
+        {source && !failed ? (
+          <div className={`portrait-image-window ${source === person.photo ? 'is-photo' : ''}`}>
+            <img
+              src={asset(source)}
+              alt={
+                source === person.photo
+                  ? person.name[lang]
+                  : `${person.name[lang]} — ${t.artPortrait}`
+              }
+              loading="lazy"
+              onError={() => {
+                if (source === person.photo) setPhotoFailed(true)
+                else setFailed(true)
+              }}
+            />
+          </div>
         ) : (
           <div className="portrait-placeholder">
             <Kolam />
@@ -51,6 +63,18 @@ export function Couple() {
             &
           </span>
           <Portrait person={wedding.bride} role={t.bride} />
+        </div>
+        <div className="romantic-illustration">
+          <div className="romantic-arch">
+            <img src={asset(wedding.artwork.couple)} alt={t.coupleArt} loading="lazy" />
+          </div>
+          <div className="romantic-copy">
+            <Lotus />
+            <p className="eyebrow">{t.togetherEyebrow}</p>
+            <h3>{t.togetherHeading}</h3>
+            <p>{t.togetherNote}</p>
+            <span>{t.date}</span>
+          </div>
         </div>
       </Reveal>
     </section>

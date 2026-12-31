@@ -1,4 +1,15 @@
 export const en = {
+  artPortrait: 'Cinematic anime illustration',
+  coupleArt:
+    'The illustrated Tamil bride and groom standing together in ivory and maroon wedding silk',
+  togetherEyebrow: 'IN THIS LIFE, AND EVERY ONE AFTER',
+  togetherHeading: 'A promise. A lifetime.',
+  togetherNote:
+    'Rooted in our traditions. Woven together with love. A beautiful new chapter, with you beside us.',
+  sacredBeginning: 'A SACRED BEGINNING',
+  joyfulGathering: 'A JOYFUL GATHERING',
+  templeArt: 'An illustrated Tamil temple at golden sunrise',
+  receptionArt: 'Illustrated brass lamps, jasmine and maroon flowers on emerald silk',
   home: 'Home',
   invitation: 'The Invitation',
   couple: 'The Couple',
@@ -15,8 +26,8 @@ export const en = {
   blessings: 'WITH THE BLESSINGS OF OUR FAMILIES',
   viewEvents: 'Explore the celebrations',
   scroll: 'SCROLL TO DISCOVER',
-  date: '12 February 2026',
-  dateShort: '12 · 02 · 2026',
+  date: '12 February 2027',
+  dateShort: '12 · 02 · 2027',
   place: 'TIRUCHIRAPPALLI, TAMIL NADU',
   invitationEyebrow: 'AN INVITATION FROM OUR HEARTS',
   invitationHeading: 'With love, we invite you',

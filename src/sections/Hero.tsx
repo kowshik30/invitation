@@ -1,22 +1,14 @@
-import { useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
 import { useLanguage } from '../hooks/useLanguage'
 import { wedding } from '../config/wedding.config'
-import { asset } from '../utils/helpers'
+import { dateLabel } from '../utils/helpers'
+import { HeroJourney } from '../components/HeroJourney'
 import { Lotus, Kolam } from '../components/Ornaments'
 export function Hero() {
   const { t, lang } = useLanguage()
-  const reduced = useReducedMotion()
   return (
     <section id="home" className="hero">
-      <img
-        src={asset(
-          reduced ? 'images/heritage-landscape-static.svg' : 'images/heritage-landscape.svg',
-        )}
-        alt=""
-        className="hero-landscape"
-        fetchPriority="high"
-      />
+      <HeroJourney />
       <div className="hero-border" aria-hidden="true" />
       <Kolam className="hero-kolam left" />
       <Kolam className="hero-kolam right" />
@@ -39,6 +31,7 @@ export function Hero() {
           <p lang="ta">{wedding.title.ta}</p>
           <p lang="en">{wedding.title.en}</p>
         </div>
+        <p className="hero-weekday">{dateLabel(wedding.start, lang, { weekday: 'long' })}</p>
         <div className="hero-date">
           <span />
           {t.date}
@@ -71,7 +64,7 @@ export function Hero() {
         <ArrowDown aria-hidden="true" size={17} />
       </a>
       <span className="hero-side-label" aria-hidden="true">
-        LOVE, ROOTED IN TRADITION
+        G & K · A LOVE ROOTED IN HERITAGE
       </span>
     </section>
   )

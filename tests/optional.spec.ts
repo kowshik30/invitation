@@ -44,7 +44,10 @@ test('optional gallery, responses, feature flags and music/video coordination', 
       video: 'videos/test-silent.mp4',
       gallery: [
         { src: 'images/social-preview.svg', alt: { ta: 'அழைப்பிதழ்', en: 'Invitation card' } },
-        { src: 'images/heritage-landscape.svg', alt: { ta: 'நிலக்காட்சி', en: 'Tamil countryside' } },
+        {
+          src: 'images/cinematic/landscape.webp',
+          alt: { ta: 'நிலக்காட்சி', en: 'Tamil countryside' },
+        },
       ],
     },
     rsvp: { enabled: true, appsScriptUrl: 'https://responses.example/rsvp', googleFormUrl: '' },
@@ -100,7 +103,11 @@ test('optional gallery, responses, feature flags and music/video coordination', 
   await page.goto('./')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.locator('#invitation,#events,#location,.countdown-section')).toHaveCount(0)
-  await expect(page.locator('#couple .portrait-placeholder')).toHaveCount(2)
+  await expect(page.locator('#couple .portrait-placeholder')).toHaveCount(0)
+  await expect(page.locator('#couple .portrait-card img').first()).toHaveAttribute(
+    'src',
+    /cinematic\/groom.webp/,
+  )
   await expect(page.locator('#film,#gallery,#rsvp,#wishes')).toHaveCount(4)
   await page.getByRole('button', { name: 'Invitation card', exact: true }).click()
   await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('alt', 'Invitation card')

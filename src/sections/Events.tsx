@@ -1,43 +1,30 @@
 import { useState } from 'react'
-import {
-  CalendarDays,
-  Clock3,
-  MapPin,
-  ArrowUpRight,
-  Download,
-  Flower2,
-  Landmark,
-} from 'lucide-react'
+import { CalendarDays, Clock3, MapPin, ArrowUpRight, Download, Landmark } from 'lucide-react'
 import { wedding, type WeddingEvent } from '../config/wedding.config'
 import { asset, dateLabel, downloadCalendar, timeLabel } from '../utils/helpers'
 import { useLanguage } from '../hooks/useLanguage'
 import { Reveal } from '../animations/Reveal'
-import { Divider, Kolam, Lotus } from '../components/Ornaments'
+import { Divider, Lotus } from '../components/Ornaments'
 function EventCard({ event, index }: { event: WeddingEvent; index: number }) {
   const { t, lang } = useLanguage()
   const [failed, setFailed] = useState(false)
+  const illustration = index === 0 ? wedding.artwork.ceremony : wedding.artwork.reception
+  const image = event.image || illustration
   return (
     <article className={`event-card event-${event.id}`}>
       <div className="event-art">
-        {event.image && !failed ? (
+        {image && !failed && (
           <img
-            src={asset(event.image)}
-            alt={event.imageAlt[lang]}
+            src={asset(image)}
+            alt={event.image ? event.imageAlt[lang] : index === 0 ? t.templeArt : t.receptionArt}
             loading="lazy"
             onError={() => setFailed(true)}
           />
-        ) : (
-          <>
-            <Kolam />
-            {index === 0 ? (
-              <Landmark aria-hidden="true" className="event-symbol" size={64} strokeWidth={0.65} />
-            ) : (
-              <Flower2 aria-hidden="true" className="event-symbol" size={64} strokeWidth={0.65} />
-            )}
-            <span className="event-art-label">{event.title[lang]}</span>
-            <span className="event-art-line" />
-          </>
         )}
+        <div className="event-art-caption">
+          <span className="eyebrow">{index === 0 ? t.sacredBeginning : t.joyfulGathering}</span>
+          <span className="event-art-label">{event.title[lang]}</span>
+        </div>
         <span className="event-number">0{index + 1}</span>
       </div>
       <div className="event-content">
@@ -46,7 +33,14 @@ function EventCard({ event, index }: { event: WeddingEvent; index: number }) {
         <div className="event-facts">
           <p>
             <CalendarDays aria-hidden="true" size={17} />
-            <span>{dateLabel(event.start, lang)}</span>
+            <span>
+              {dateLabel(event.start, lang, {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              })}
+            </span>
           </p>
           <p>
             <Clock3 aria-hidden="true" size={17} />

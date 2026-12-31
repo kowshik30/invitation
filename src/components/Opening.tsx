@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../hooks/useLanguage'
+import { asset } from '../utils/helpers'
 import { wedding } from '../config/wedding.config'
 import { Modal } from './Modal'
-import { Kolam, Lamp, Monogram } from './Ornaments'
+import { Kolam, Monogram } from './Ornaments'
 export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () => void }) {
   const { t, lang, setLang } = useLanguage()
   const [phase, setPhase] = useState(false)
@@ -26,6 +27,12 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
       label={t.weddingInvitation}
       className={`opening ${phase ? 'is-opening' : ''}`}
     >
+      <div className="opening-backdrop" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 560px)" srcSet={asset(wedding.artwork.openingMobile)} />
+          <img src={asset(wedding.artwork.opening)} alt="" />
+        </picture>
+      </div>
       <div className="opening-inner">
         <div className="opening-top">
           <span className="eyebrow">
@@ -42,8 +49,7 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
               <i key={i} style={{ left: `${18 + i * 16}%`, animationDelay: `${i * 2.6}s` }} />
             ))}
           </div>
-          <Lamp className="left-lamp" />
-          <Lamp className="right-lamp" />
+
           <div className="jasmine jasmine-left" aria-hidden="true">
             {Array.from({ length: 13 }, (_, i) => (
               <i key={i} />
@@ -56,6 +62,10 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
           </div>
           <div className="manuscript">
             <div className="manuscript-cover">
+              <div className="cover-engraving" aria-hidden="true">
+                <Kolam />
+                <Kolam />
+              </div>
               <Monogram />
               <div className="thread thread-a" />
               <div className="thread thread-b" />

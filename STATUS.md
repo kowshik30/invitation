@@ -1,51 +1,55 @@
-# Project status
+# Project status — Royal Emerald cinematic redesign
 
-## Completed implementation
+## Wedding information
 
-- React, strict TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide website at repository root. Original Flutter files preserved.
-- Centralized wedding configuration, configurable Tamil names, parents/family fields, event details, media paths, integrations and feature flags.
-- Separate Tamil/English translation files. Tamil default; language and music preferences stored locally with storage-failure fallback.
-- Custom G & K seal, illustrated Tamil countryside, exactly three-branch Y road and symbolic groom/bride approach-and-walk narrative. Original stylized artwork does not claim to depict real people or either venue.
-- Interactive palm-leaf opening: red threads release, cover opens, names/title/date reveal, lamps glow, kolam draws and a few jasmine petals drift. Skip/Escape and session memory work.
-- Hero, manuscript invitation, exact supplied invitation message, Thirukkural, positive countdown/elapsed celebration, honest initial portrait placeholders, chronological events, location and footer.
-- Exact supplied Maps hrefs, separate `.ics` downloads with Asia/Kolkata VTIMEZONE, WhatsApp sharing, clipboard fallback, native sharing, local QR and optional invitation-card download.
-- Conditional gallery with native modal, keyboard controls, swipe and image-error state. Conditional lazy video with native controls/fullscreen; music pauses and resumes according to the previous preference.
-- Optional original/authorized local music support; interaction-only playback, floating control, local preference, no overlapping audio and failure handling. No recording is included.
-- Optional Google Forms, verified-success endpoint and WhatsApp RSVP paths. Optional private wishes endpoint. No public guest feed or fabricated save claims.
-- Accessible native dialogs, keyboard focus, touch targets, skip link, locally bundled fonts/licenses, restrained motion and dedicated static landscape when reduced motion is requested.
-- Generated social metadata, 1200 × 630 PNG sharing card and essential no-JavaScript HTML fallback. Production paths target `/wedding/`.
-- GitHub Pages build/deploy workflow, pinned official action revisions, setup/customization/deployment instructions and asset register.
+- Wedding ceremony: **Friday, 12 February 2027, 4:00 AM IST**, Vayalur Murugan Temple, Tiruchirappalli.
+- Reception: **Friday, 12 February 2027, 10:00 AM IST**, Aruna Mahal, Aagirimangalam, Trichy.
+- Exact supplied Google Maps URLs preserved.
+- Configuration, Tamil/English invitation copy, live countdown, calendars, footer, sharing messages, metadata, no-JavaScript fallback, social PNG/SVG and tests use the corrected wedding year.
+- The countdown now counts toward the upcoming ceremony, and switches to a celebration after it begins. Friday and India-local time are verified by tests.
 
-## Validation results — 31 December 2026
+## Completed redesign
 
-- `npm run lint`: passed.
-- `npm run typecheck`: passed.
-- `npm test`: 10 unit tests passed (date/timezone math, countdown boundaries, independent calendars, UTF-8 calendar folding, complete translation keys and honest persistence confirmation).
-- `npm run build`: passed. JavaScript approximately 131.5 KB gzip; CSS approximately 11.4 KB gzip. Font subsets load locally; landscape is approximately 13 KB.
-- Full Playwright suite: 11 passed; 1 intentionally skipped duplicate viewport-matrix run in the mobile project. Optional feature tests use request-intercepted configuration, synthetic responses and temporary silent media; production configuration is unchanged.
-- Desktop/mobile browser checks: opening/reduced-motion skip, language/session persistence, exact Maps URLs, downloaded calendar contents, clipboard, QR modal, WhatsApp/native sharing, feature gates, portraits, gallery keyboard/swipe, confirmed/failed RSVP, private wishes, audio preference and actual play/pause/ended coordination, desktop native video fullscreen, Google Form link and WhatsApp fallback.
-- Responsive matrix: 320, 375, 390, 768, 1024, 1440 and 1920px covered across the browser checks in Tamil and English; no horizontal page overflow.
-- Axe WCAG A/AA checks on the default Tamil page and opening dialog pass on mobile/desktop, including contrast. Contrast findings discovered during implementation were corrected.
-- Production Chrome smoke: passed against built `dist` served at `/wedding/`; correct asset base, local fonts, PNG social metadata, Tamil/English content, desktop/mobile layout, no runtime/resource errors.
-- Dependency installation audit: zero known vulnerabilities after updating the test runner to a patched release.
-- Screenshots are generated under ignored `test-results/`, including opening, Tamil hero, English hero, full Tamil page and production views.
+- Dominant royal emerald / deep forest surfaces, royal maroon silk sections, metallic antique-gold lettering, ivory supporting text and warm sunset lighting. The former pale design is replaced.
+- Seven original high-quality raster artworks made with the built-in image-generation tool: a full-body handholding adult Tamil couple, matching individual groom and bride, desktop/mobile Tamil sunrise environments and desktop/mobile silk-and-lamp opening scenes.
+- Identity reference preserved across generated characters. The exact master couple is reused for hero, romantic composition and social card. These are fictional anime illustrations, not verified real-person likenesses.
+- Transparent character WebPs preserve generated warm edge lighting. Assets are locally hosted and optimized; original PNGs and detailed generation prompts are saved under `artwork/`.
+- Desktop movie-poster hero with dark readable text area, Tamil countryside, temple, fields, sunrise and exactly three-branch Y road. The mobile environment is re-composed for phones rather than cropped from the wide scene.
+- Illustrated groom approaches along the upper-left road and bride along the upper-right; they disappear at the junction as the consistent handholding couple appears and proceeds along the single lower road. The journey runs once and settles into the poster. Reduced-motion visitors see the settled composition directly.
+- Restrained landscape parallax, refined golden lettering reveal, floating amber particles, drifting jasmine, subtle silk movement and soft lamp glow. No heavy new animation dependency.
+- Emerald silk / carved-wood manuscript opening with red thread release, gold engravings, fresh jasmine, maroon flowers and real painted brass lamps. Separate portrait opening artwork keeps lamps visible on phones. Skip, Escape, session memory and language control are retained.
+- Enlarged architectural gold portrait frames, closer character crops, emerald/maroon lighting and a separate large romantic standing-together composition.
+- Ceremony card uses gold/emerald and an illustrated sunrise temple. Reception uses maroon/gold, silk, flowers and brass lamps. Both keep readable live date/time/venue information and existing navigation/calendar actions.
+- Revised cinematic 1200 × 630 sharing PNG and lightweight matching typographic SVG, with the correct wedding date. `npm run social-preview` regenerates the PNG from configuration and artwork.
+- Original flat character landscapes are archived under `artwork/legacy`, outside the deployed assets.
 
-## Pending content and publication
+## Preserved functionality
+
+Tamil/English switching and preference persistence; live countdown and post-ceremony state; events; exact Maps links; independent Asia/Kolkata `.ics` downloads; optional lazy native video/fullscreen; optional music with video coordination and stored preference; optional swipe/keyboard photo viewer; Google Forms / verified endpoint / WhatsApp RSVP; private wishes; WhatsApp/native/copy sharing; local QR; optional card download; native accessible dialogs; reduced motion; no-JavaScript essential information; GitHub Pages `/wedding/` base and workflow. Optional personal media and response integrations stay hidden until configured.
+
+## Validation
+
+- Lint: passed.
+- Strict TypeScript: passed.
+- Unit tests: **10 passed**, covering corrected dates, Friday, UTC/IST conversion, positive/elapsed countdowns, separate calendars and folding, translations and honest response persistence.
+- Full desktop/mobile Playwright suite: **15 passed**, one duplicate viewport-matrix run intentionally skipped. Includes the new ceremony transition and character journey/reduced-motion checks plus all existing optional-feature tests.
+- Axe WCAG A/AA contrast and semantic checks pass on the default Tamil page and opening on desktop/mobile.
+- Viewport matrix covers 320, 375, 390, 768, 1024, 1440 and 1920px in both languages; no page overflow.
+- Production build passed. JavaScript approximately **135 KB gzip** and CSS approximately **13 KB gzip**. All seven optimized WebPs total approximately **1.7 MB**; phone layouts select portrait backgrounds. Original PNGs are not included in `dist`.
+- Production Chrome smoke passed at `/wedding/`: correct image/font paths, PNG metadata, bilingual content, desktop/mobile layouts and no resource/runtime failures.
+- Date scan found no obsolete wedding-year strings in application, tests, scripts, HTML, editable image text or customization documentation. Independent Flutter platform copyright notices are unrelated to the wedding and remain intact.
+- Visual review checked the three-branch roads, consistent adult character designs/attire, gold text contrast, phone composition, architectural portraits and actual generated source integration.
+- Final focused recheck after the portrait-opening and QR updates: **8 desktop/mobile tests passed**, including opening, sharing, accessibility, corrected calendars, countdown transition and character/reduced-motion checks. Production smoke was rerun successfully against the final build.
+
+## Remaining content and publication
 
 - Verify Tamil names and reception locality spelling with the family.
-- Confirm calendar end times: 6 AM ceremony / 1 PM reception are configurable planning estimates because only start times were supplied.
-- Supply authorized portraits, venue photographs, gallery, optional MP4/audio/downloadable card if desired. Unconfigured sections stay hidden.
-- Configure and test a real RSVP/wishes endpoint or WhatsApp contact if desired. Mock-backed browser tests do not establish real third-party persistence.
-- Push to the intended `wedding` repository and enable GitHub Actions as the Pages source. The deployment workflow is prepared; the website has not been pushed or published by this task.
+- Ceremony/reception calendar end times remain configurable estimates (6 AM / 1 PM) because only start times were supplied.
+- Actual portraits can be supplied later to personalize the artwork; real photo overrides already work. Photos, venue photographs, gallery, optional MP4/audio/card and real RSVP/wishes endpoints remain optional.
+- Real endpoint CORS/persistence, media permissions, actual phone/Safari behavior and messaging-preview caches require review when publishing. Browser tests use Chrome desktop/mobile emulation, and automated accessibility checks are not a full assistive-technology audit.
+- Maps buttons are tested against the exact supplied URLs. External short-link redirect resolution was unavailable in this environment; verify venue arrival destinations on a phone before sharing.
+- Deployment is prepared but has not been pushed or published. Use the existing GitHub Actions Pages workflow and instructions in README.md.
 
-## Known limits
+## Documentation and asset sources
 
-- Maps buttons use the exact supplied links. External short-link redirect resolution could not be confirmed: the browsing tool could not access them and direct network checks timed out. Verify both on a guest's phone before sharing.
-- Browser tests use installed Chrome with desktop/mobile emulation. Physical iOS/Safari, Android and assistive-technology checks remain a pre-publication review; automated accessibility checks are not a complete accessibility audit.
-- Actual configured endpoint CORS, moderation/storage, media licensing and published sharing-preview cache behavior require verification when that content/integration exists.
-- Browser audio policies can require tapping the music control again after an interruption. Music starts directly from a user gesture where possible.
-- The explicitly supplied 12 February 2026 date has passed. The default experience intentionally celebrates the wedding instead of showing negative countdown values.
-
-## Deployment readiness
-
-The static site builds successfully and is ready for content review and GitHub Pages setup. No paid service or backend is necessary for the default invitation. Optional guest response collection requires an explicitly configured working integration.
+See [ASSETS.md](ASSETS.md) for every deployed image path, dimensions, origin and replacement guidance, and [artwork/PROMPTS.md](artwork/PROMPTS.md) for the full prompt set and identity-reference workflow. No external stock photos, protected soundtrack, fake guest messages or unverified save claims were introduced.

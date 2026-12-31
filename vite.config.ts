@@ -37,7 +37,7 @@ export default defineConfig({
             minute: '2-digit',
             hour12: true,
           }).format(new Date(value))
-        const fallback = `<noscript><main style="max-width:640px;margin:4rem auto;padding:2rem;background:#fffaf0;color:#702525;font-family:Georgia,serif;text-align:center"><h1>${escape(wedding.groom.name.en)} &amp; ${escape(wedding.bride.name.en)}</h1><h2 lang="ta">${escape(wedding.title.ta)}</h2><p>${escape(wedding.title.en)} · ${date(wedding.start)}</p>${wedding.events.map((event) => `<p>${escape(event.title.en)} · ${time(event.start)} IST<br/>${escape(event.venue.en)}, ${escape(event.location.en)}</p><p><a href="${escape(event.mapsUrl)}">${event.id === 'ceremony' ? 'Wedding' : 'Reception'} directions</a></p>`).join('')}<p>Enable JavaScript for the interactive invitation and language switch.</p></main></noscript>`
+        const fallback = `<noscript><main style="max-width:640px;margin:4rem auto;padding:2rem;background:#082920;color:#f4d889;font-family:Georgia,serif;text-align:center"><h1>${escape(wedding.groom.name.en)} &amp; ${escape(wedding.bride.name.en)}</h1><h2 lang="ta">${escape(wedding.title.ta)}</h2><p>${escape(wedding.title.en)} · ${date(wedding.start)}</p>${wedding.events.map((event) => `<p>${escape(event.title.en)} · ${time(event.start)} IST<br/>${escape(event.venue.en)}, ${escape(event.location.en)}</p><p><a href="${escape(event.mapsUrl)}">${event.id === 'ceremony' ? 'Wedding' : 'Reception'} directions</a></p>`).join('')}<p>Enable JavaScript for the interactive invitation and language switch.</p></main></noscript>`
         return html
           .replace(
             /<title>.*?<\/title>/,

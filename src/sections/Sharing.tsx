@@ -92,8 +92,8 @@ export function Sharing() {
             value={wedding.sharing.url}
             size={220}
             level="M"
-            bgColor="#FFFAF0"
-            fgColor="#702525"
+            bgColor="#F9E8C9"
+            fgColor="#082920"
             marginSize={4}
           />
           <p>
