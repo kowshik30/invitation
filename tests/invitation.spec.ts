@@ -1,0 +1,87 @@
+import { test, expect } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { readFile } from 'node:fs/promises'
+test('opening, languages, maps, calendars and sharing work', async ({ page }, testInfo) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('./')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ta')
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.screenshot({ path: `test-results/opening-${testInfo.project.name}.png` })
+  await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('கௌஷிக்')
+  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('R. Gowshik')
+  await expect(page.getByRole('heading', { name: 'Our lifetime of love has begun' })).toBeVisible()
+  await expect(page.locator('#film,#gallery,#rsvp,#wishes,.music-button')).toHaveCount(0)
+  const cards = page.locator('.event-card')
+  await expect(cards).toHaveCount(2)
+  await expect(cards.nth(0).getByRole('link', { name: 'Get directions' })).toHaveAttribute(
+    'href',
+    'https://maps.app.goo.gl/cAY6J3yMAuRn9cvz6',
+  )
+  await expect(cards.nth(1).getByRole('link', { name: 'Get directions' })).toHaveAttribute(
+    'href',
+    'https://maps.app.goo.gl/ccYncVTjqq9KG3Lo8',
+  )
+  for (let i = 0; i < 2; i++) {
+    const downloaded = page.waitForEvent('download')
+    await cards.nth(i).getByRole('button', { name: 'Add to calendar' }).click()
+    const file = await downloaded
+    const text = await readFile((await file.path())!, 'utf8')
+    expect(text).toContain(`DTSTART;TZID=Asia/Kolkata:20260212T${i === 0 ? '040000' : '100000'}`)
+  }
+  const wa = page.getByRole('link', { name: 'Share on WhatsApp' })
+  expect(decodeURIComponent((await wa.getAttribute('href'))!)).toContain(
+    'https://kowshik30.github.io/wedding/',
+  )
+  await page.getByRole('button', { name: 'Scan to open the invitation' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.getByRole('dialog').locator('svg[width="220"]')).toHaveCount(1)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.evaluate(() => navigator.clipboard.writeText('')).catch(() => {})
+  await page.getByRole('button', { name: 'Copy invitation link' }).click()
+  await expect(page.getByRole('button', { name: 'Invitation link copied' })).toBeVisible()
+  await page.goto('./')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  if (testInfo.project.name === 'mobile') {
+    await page.getByRole('button', { name: 'Open navigation' }).click()
+    await page.locator('#main-nav').getByRole('link', { name: 'Celebrations' }).click()
+    await expect(page.locator('#main-nav')).not.toBeVisible()
+  }
+  await page.locator('#home').scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `test-results/home-${testInfo.project.name}.png` })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  expect(errors).toEqual([])
+})
+test('Tamil, reduced motion and accessibility', async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./')
+  await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ta')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: `test-results/tamil-hero-${testInfo.project.name}.png` })
+  await page.screenshot({ path: `test-results/tamil-${testInfo.project.name}.png`, fullPage: true })
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+    .analyze()
+  expect(
+    results.violations.map((v) => ({
+      id: v.id,
+      description: v.description,
+      nodes: v.nodes.map((n) => n.target),
+    })),
+  ).toEqual([])
+  await page.getByRole('button', { name: 'அழைப்பை மீண்டும் திறக்க' }).click()
+  const modalResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+  expect(
+    modalResults.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })),
+  ).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})

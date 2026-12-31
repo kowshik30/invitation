@@ -1,17 +1,70 @@
-# invitation
+# Gowshik & Kalai Selvi — A Tamil heritage wedding invitation
 
-A new Flutter project.
+A complete mobile-first invitation built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide. An interactive palm-leaf manuscript opens into an original illustrated Tamil landscape, a bilingual invitation, Thirukkural, couple introductions and the celebrations. Tamil is the default language. Fonts and all included illustrations are local.
 
-## Getting Started
+The original Flutter starter is preserved in its existing directories. The web project runs from this repository's root and does not depend on Flutter.
 
-This project is a starting point for a Flutter application.
+## Get started
 
-A few resources to get you started if this is your first Flutter project:
+Use Node.js 22.12+ and npm.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```sh
+npm install
+npm run dev
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Open the printed local URL with `/wedding/` (normally http://localhost:5173/wedding/).
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run preview
+npm run test:e2e
+npm run test:production
+```
+
+The production files are in `dist`. Optional media browser tests also use FFmpeg to create a temporary silent test clip (no music is generated). Install FFmpeg before running the full browser suite. Browser tests expect Google Chrome installed at `/usr/bin/google-chrome`; set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to change it. Alternatively install Chromium and update the test config for your environment.
+
+## Customize wedding information
+
+Edit **`src/config/wedding.config.ts`**. It contains names in both languages, qualifications, parents, family details, dates, timezone, event venues, exact navigation links, social metadata, media and integration settings. Tamil spellings, particularly names and the reception location, should be verified by the family before publishing. Empty parents/family fields are hidden. Event `end` times are configurable estimates used only for calendars, initially 6 AM and 1 PM; confirm them before publishing.
+
+The specified date is **12 February 2026**. It has already passed, so the default countdown shows the celebration message. Future dates automatically display a ticking countdown. Use ISO timestamps with an explicit `+05:30` offset. Display and `.ics` downloads use `Asia/Kolkata` regardless of guest timezone.
+
+Use `src/translations/ta.ts` and `en.ts` for interface copy. Guests' language and music preferences are stored locally; the opening is remembered for the browser session. Private browsing storage errors are handled.
+
+## Add media
+
+See [ASSETS.md](ASSETS.md). Put files in `public/images`, `public/videos` or `public/audio`; configure paths relative to `public`, e.g. `images/groom.webp`. The site adds the correct deployment base. Keep paths empty until files are available.
+
+- Portraits fall back to decorative initials. Gallery and film are hidden when empty.
+- The gallery has a native fullscreen dialog, keyboard arrows and swipe controls.
+- Video uses native play/pause/fullscreen controls, loads near the viewport and pauses music during playback. Music resumes according to the guest's previous preference.
+- Music is optional, loops quietly, starts only following interaction and has a floating toggle. Configure only original or authorized instrumental audio. No music has been added.
+- Venue artwork is decorative; configured licensed venue photographs replace it.
+- Add a downloadable invitation file using `media.invitationCard`.
+
+## Optional RSVP and wishes
+
+Both are disabled by default. There is no database or default response collection.
+
+**Google Forms:** Set `rsvp.enabled = true` and `rsvp.googleFormUrl` to a real HTTPS form URL. A button opens the hosted Google Form. The local custom form appears only with an Apps Script endpoint or a WhatsApp number.
+
+**WhatsApp:** Set `contact.whatsapp` to a real international phone number including country code. Enable RSVP. The form opens WhatsApp with the entered response; the guest must send it. The site does not claim to save that response. Do not put private contact information here without consent.
+
+**Apps Script / other HTTPS endpoint:** Set `rsvp.appsScriptUrl`. It receives a JSON body with `Content-Type: text/plain;charset=utf-8`, `kind: "rsvp"`, `name`, `attendance` (`wedding`, `reception`, `both`, `unable`), `guests`, and `message`. Unable responses use zero guests. Your service must validate input, prevent spam, save the response, allow CORS from your published origin, and return a readable JSON response **`{"success":true}` only after saving**. A failed, timed-out, opaque or unconfirmed response displays an error. Apps Script web-app deployments must allow your guests access and return JSON using ContentService. Test the deployed endpoint from the published origin; browser redirect/CORS policies may require a CORS-capable proxy under your control. Do not use `no-cors`, which cannot verify a save.
+
+For wishes, set `wishes.enabled`, `features.wishes` and `wishes.appsScriptUrl`. Payload: `kind: "wish"`, `name`, `wish`. Messages are private; this frontend never displays submitted wishes. `moderationEnabled` documents the requirement for any future public feed: do not add publication unless moderation is implemented server-side. Obtain appropriate consent, define retention, and enforce validation/moderation on your endpoint. No endpoint credentials belong in client code.
+
+## GitHub Pages
+
+Configured for **https://kowshik30.github.io/wedding/** with Vite base `/wedding/`. The build regenerates HTML social metadata and the JavaScript-free fallback from configuration. The included 1200 × 630 PNG social card is local artwork; replace it if changing the couple's details. Edit `public/images/social-preview.svg` and run `npm run social-preview` to regenerate the PNG using local Chrome. Update `sharing.previewImage` if changing its path.
+
+1. Push the project to the `wedding` repository on the `main` branch.
+2. In repository Settings → Pages → Build and deployment, select **GitHub Actions**.
+3. The workflow in `.github/workflows/deploy.yml` installs, validates, builds and deploys `dist`.
+4. Confirm the published URL, sharing preview and both venue links on an actual phone. Sharing previews can remain cached by messaging services.
+
+The workflow is prepared; this work does not push or publish the website. For a different repository name, update `base` in `vite.config.ts` and `sharing.url`. Reference: [Vite GitHub Pages deployment](https://vite.dev/guide/static-deploy.html#github-pages).
