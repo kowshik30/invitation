@@ -2,7 +2,7 @@
 
 ## Original image generation
 
-All seven final raster assets were created for this redesign with the **built-in image_gen tool**, using the user's requested semi-realistic cinematic anime direction. No external stock image, real couple photograph, venue photograph or copyrighted character reference was used. The characters are fictional adult Tamil wedding illustrations, not verified likenesses of Gowshik and Kalai Selvi. Future personalization should use the couple's authorized photographs as references.
+All eight final raster assets were created for this redesign with the **built-in image_gen tool**, using the user's requested semi-realistic cinematic anime direction. No external stock image, real couple photograph, venue photograph or copyrighted character reference was used. The characters are fictional adult Tamil wedding illustrations, not verified likenesses of Gowshik and Kalai Selvi. Future personalization should use the couple's authorized photographs as references.
 
 The couple image established the identity reference. Individual groom and bride assets were generated from that reference with explicit preservation of faces, skin tones, hairstyles, silk garments, jewellery and style. The same handholding pair is reused in the hero and romantic section, preserving its exact identity. Both landscapes share an environment reference. Manual visual review checked consistent facial designs and attire, natural proportions and hands, the maroon saree/jasmine braid, and ivory silk/veshti/angavastram.
 
@@ -18,7 +18,7 @@ Original PNGs are saved in `artwork/originals/`. Optimized, alpha-preserving Web
 | `public/images/cinematic/opening.webp`          | 1672 × 941  | 156 KB           | Emerald silk, brass lamps, maroon flowers, jasmine and antique wood; opening and illustrative reception banner |
 | `public/images/cinematic/opening-mobile.webp`   | 1024 × 1536 | 177 KB           | Portrait silk-and-lamp opening, re-composed to keep lamps in view on phones                                    |
 
-Character PNGs preserve alpha, including the deliberately generated warm rim light. Gold architectural portrait frames and readable event/hero text are live HTML/CSS, not baked into the images. The romantic composition uses the same generated pair in a large, separately framed maroon scene. The manuscript remains interactive DOM layered over the generated opening environment.
+Character PNGs preserve alpha, including the deliberately generated warm rim light. Gold architectural portrait frames and readable event/hero text are live HTML/CSS, not baked into the images. The romantic composition uses the same generated pair in a large, separately framed maroon scene. The olaichuvadi uses a generated transparent palm-leaf bundle layered over the opening environment; live sacred threads and the leaf-opening reveal remain interactive DOM.
 
 These temple and reception scenes are **illustrations**, never actual photographs of Vayalur Murugan Temple or Aruna Mahal. Optional licensed real venue photographs take precedence when configured.
 
@@ -56,3 +56,9 @@ Set `groom.photo` / `bride.photo` for real portraits. They override generated ch
 Use paths relative to `public`, with no `/public/` prefix. The site resolves the GitHub Pages base automatically. Gallery and film are hidden when unconfigured; media failures are communicated. For a new published URL or date, change configuration, run `npm run social-preview`, then rebuild. To publish a different preview image, change `sharing.previewImage`.
 
 Record source, author, rights/permission and subject consent here for every added real photograph, recording or film. No copyrighted film music is supplied or needed.
+
+## Olaichuvadi opening refinement
+
+`public/images/cinematic/olaichuvadi.webp` is an original built-in image_gen palm-leaf bundle, optimized to 1800px wide with transparency. The source is `artwork/originals/olaichuvadi.png`. It replaces the wooden notebook-style cover with a long, narrow stack of dried palm leaves, natural rounded ends, lengthwise grain and two binding holes. Text and red threads are live HTML/CSS. The opening now displays “The Wedding Invitation” followed by “R Gowshik Weds R Kalai Selvi”; the title and connector are configurable. See the prompt set in `artwork/PROMPTS.md`.
+
+The upper palm leaf now carries live, configurable Tamil lettering in dark engraved-ink styling: **திருமண அழைப்பிதழ்**, **திரு. கௌசிக்**, **திருமதி. கலைச்செல்வி**. This is readable Tamil typesetting styled to resemble an aged inscription; no new raster asset or historical-script claim is involved. The text is retained on the revealed leaf and remains Tamil when the interface language changes.

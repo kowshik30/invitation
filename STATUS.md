@@ -11,13 +11,13 @@
 ## Completed redesign
 
 - Dominant royal emerald / deep forest surfaces, royal maroon silk sections, metallic antique-gold lettering, ivory supporting text and warm sunset lighting. The former pale design is replaced.
-- Seven original high-quality raster artworks made with the built-in image-generation tool: a full-body handholding adult Tamil couple, matching individual groom and bride, desktop/mobile Tamil sunrise environments and desktop/mobile silk-and-lamp opening scenes.
+- Eight original high-quality raster artworks made with the built-in image-generation tool: a full-body handholding adult Tamil couple, matching individual groom and bride, desktop/mobile Tamil sunrise environments desktop/mobile silk-and-lamp opening scenes, and a traditional olaichuvadi palm-leaf bundle.
 - Identity reference preserved across generated characters. The exact master couple is reused for hero, romantic composition and social card. These are fictional anime illustrations, not verified real-person likenesses.
 - Transparent character WebPs preserve generated warm edge lighting. Assets are locally hosted and optimized; original PNGs and detailed generation prompts are saved under `artwork/`.
 - Desktop movie-poster hero with dark readable text area, Tamil countryside, temple, fields, sunrise and exactly three-branch Y road. The mobile environment is re-composed for phones rather than cropped from the wide scene.
 - Illustrated groom approaches along the upper-left road and bride along the upper-right; they disappear at the junction as the consistent handholding couple appears and proceeds along the single lower road. The journey runs once and settles into the poster. Reduced-motion visitors see the settled composition directly.
 - Restrained landscape parallax, refined golden lettering reveal, floating amber particles, drifting jasmine, subtle silk movement and soft lamp glow. No heavy new animation dependency.
-- Emerald silk / carved-wood manuscript opening with red thread release, gold engravings, fresh jasmine, maroon flowers and real painted brass lamps. Separate portrait opening artwork keeps lamps visible on phones. Skip, Escape, session memory and language control are retained.
+- Emerald silk / olaichuvadi palm-leaf opening with red thread release, gold engravings, fresh jasmine, maroon flowers and real painted brass lamps. Separate portrait opening artwork keeps lamps visible on phones. Skip, Escape, session memory and language control are retained.
 - Enlarged architectural gold portrait frames, closer character crops, emerald/maroon lighting and a separate large romantic standing-together composition.
 - Ceremony card uses gold/emerald and an illustrated sunrise temple. Reception uses maroon/gold, silk, flowers and brass lamps. Both keep readable live date/time/venue information and existing navigation/calendar actions.
 - Revised cinematic 1200 × 630 sharing PNG and lightweight matching typographic SVG, with the correct wedding date. `npm run social-preview` regenerates the PNG from configuration and artwork.
@@ -35,7 +35,7 @@ Tamil/English switching and preference persistence; live countdown and post-cere
 - Full desktop/mobile Playwright suite: **15 passed**, one duplicate viewport-matrix run intentionally skipped. Includes the new ceremony transition and character journey/reduced-motion checks plus all existing optional-feature tests.
 - Axe WCAG A/AA contrast and semantic checks pass on the default Tamil page and opening on desktop/mobile.
 - Viewport matrix covers 320, 375, 390, 768, 1024, 1440 and 1920px in both languages; no page overflow.
-- Production build passed. JavaScript approximately **135 KB gzip** and CSS approximately **13 KB gzip**. All seven optimized WebPs total approximately **1.7 MB**; phone layouts select portrait backgrounds. Original PNGs are not included in `dist`.
+- Production build passed. JavaScript approximately **135 KB gzip** and CSS approximately **14 KB gzip**. All eight optimized WebPs total approximately **1.9 MB**; phone layouts select portrait backgrounds. Original PNGs are not included in `dist`.
 - Production Chrome smoke passed at `/wedding/`: correct image/font paths, PNG metadata, bilingual content, desktop/mobile layouts and no resource/runtime failures.
 - Date scan found no obsolete wedding-year strings in application, tests, scripts, HTML, editable image text or customization documentation. Independent Flutter platform copyright notices are unrelated to the wedding and remain intact.
 - Visual review checked the three-branch roads, consistent adult character designs/attire, gold text contrast, phone composition, architectural portraits and actual generated source integration.
@@ -53,3 +53,13 @@ Tamil/English switching and preference persistence; live countdown and post-cere
 ## Documentation and asset sources
 
 See [ASSETS.md](ASSETS.md) for every deployed image path, dimensions, origin and replacement guidance, and [artwork/PROMPTS.md](artwork/PROMPTS.md) for the full prompt set and identity-reference workflow. No external stock photos, protected soundtrack, fake guest messages or unverified save claims were introduced.
+
+## Opening-page wording and olaichuvadi refinement
+
+The first page now shows **The Wedding Invitation**, then **R Gowshik Weds R Kalai Selvi**, followed by the configured date. The prior rectangular wooden notebook cover is replaced by an original generated long palm-leaf bundle, with visible stacked leaves, rounded tips, grain and binding holes. Sacred threads align with the holes, then release as the top leaves lift away; the old hinged book flip is removed. Skip, language selection, session memory, music interaction and reduced motion remain in place. Desktop/mobile visual review, lint, strict TypeScript, all 10 unit tests, 15 browser tests (one intentional duplicate skip), accessibility checks and production build/smoke passed. The exact requested heading and name line are asserted in browser tests.
+
+## Tamil palm-leaf inscription
+
+Added the requested upper-leaf wording: **திருமண அழைப்பிதழ் / திரு. கௌசிக் / திருமதி. கலைச்செல்வி**, replacing the small G & K cover seal. Dark brown incised lettering, serif Tamil typography and responsive spacing keep all three lines on the palm leaf. Wording is editable in `wedding.opening.inscription`. The same inscription appears on the revealed leaf; duplicate hidden content is excluded from assistive technology. English heading/names and the rest of the invitation are unchanged. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip), accessibility and production build/smoke passed; all four focused desktop/mobile checks also passed after the final inset adjustment.
+
+Tamil name correction: the groom’s spelling is **கௌசிக்**, using **சி** in place of **ஷி**. Updated both the central name and palm-leaf inscription, matching browser assertions and documentation.

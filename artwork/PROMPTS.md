@@ -1,6 +1,6 @@
 # Cinematic image-generation prompt set
 
-Mode: built-in `image_gen.imagegen`, not CLI or an external provider. All outputs are original website artwork. Seven final assets are stored as both PNG source and optimized WebP. An initial photographic-looking draft was discarded; the chosen pair uses the targeted anime style-transfer refinement below. Backgrounds and skin colors were reviewed visually before integration. No real couple reference photographs were supplied.
+Mode: built-in `image_gen.imagegen`, not CLI or an external provider. All outputs are original website artwork. Eight final assets are stored as both PNG source and optimized WebP. An initial photographic-looking draft was discarded; the chosen pair uses the targeted anime style-transfer refinement below. Backgrounds and skin colors were reviewed visually before integration. No real couple reference photographs were supplied.
 
 ## 1. Pair identity master — `originals/couple.png`
 
@@ -35,3 +35,9 @@ Reference: the chosen wide opening environment. Recompose the exact emerald silk
 ## Production transformations
 
 Only format conversion and modest resizing: pair 960 × 1280; groom/bride 800 × 1200; environment sizes preserved. WebP quality 86, method 6, alpha preserved. No manual face edits, generated hand repairs, background removal scripts, or third-party stock substitution. Portrait crops/architectural frames, maroon/emerald gradients and character journeys are responsive live website composition. The social card is rendered from live typography and the same generated pair/landscape.
+
+## 8. Olaichuvadi bundle — `originals/olaichuvadi.png`
+
+Mode: built-in image_gen, transparent background. Use case: historical-scene. A realistic cinematic Tamil olaichuvadi palm-leaf manuscript bundle, isolated on true transparency. Very long and narrow horizontal South Indian palm-leaf manuscript, not a paper notebook or Western bound book. Many thin, individually visible dried palm-leaf strips in a shallow stack, aged turmeric-honey and sandalwood brown, uneven rounded/tapered tips, fine fibrous grain running lengthwise. Tiny incised manuscript-like strokes only at the outer ends, no legible text. Two small round string-binding holes near the left and right ends. Several long leaves slightly offset and fanned beneath the top leaf. No thick wooden rectangular lid, vertical spine, paper pages, hardback cover or picture frame. Keep the center clean for a live website monogram. No cords: red sacred threads are animated by the website. Nearly frontal three-quarter top view, dimensional shadows between leaves, soft warm golden side light and detailed organic texture. Artifact approximately 4:1 silhouette on a wide 3:1 canvas, fully visible without cropping, no table, other objects, people, modern materials, written words or watermark.
+
+Saved at 1800px wide in alpha-preserving WebP for the website, with PNG source retained. Only resize/format conversion was applied locally.

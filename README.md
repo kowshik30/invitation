@@ -1,6 +1,6 @@
 # Gowshik & Kalai Selvi — A Tamil heritage wedding invitation
 
-A complete mobile-first invitation built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide. A dark wooden palm-leaf manuscript opens into a cinematic Tamil sunrise, with consistent adult anime characters, emerald silk, gold typography, maroon celebrations, a bilingual invitation and Thirukkural. Tamil is the default language. Fonts and all included illustrations are local.
+A complete mobile-first invitation built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide. A traditional olaichuvadi palm-leaf bundle opens into a cinematic Tamil sunrise, with consistent adult anime characters, emerald silk, gold typography, maroon celebrations, a bilingual invitation and Thirukkural. Tamil is the default language. Fonts and all included illustrations are local.
 
 The original Flutter starter is preserved in its existing directories. The web project runs from this repository's root and does not depend on Flutter.
 

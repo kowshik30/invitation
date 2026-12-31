@@ -12,7 +12,7 @@ export type WeddingEvent = {
 }
 export const wedding = {
   groom: {
-    name: { en: 'R. Gowshik', ta: 'இரா. கௌஷிக்' },
+    name: { en: 'R. Gowshik', ta: 'இரா. கௌசிக்' },
     qualification: 'M.Sc., Ph.D. (Pursuing)',
     photo: '',
     parents: { ta: '', en: '' },
@@ -22,6 +22,15 @@ export const wedding = {
     qualification: 'M.A., B.Ed.',
     photo: '',
     parents: { ta: '', en: '' },
+  },
+  opening: {
+    heading: 'The Wedding Invitation',
+    connector: 'Weds',
+    inscription: {
+      title: 'திருமண அழைப்பிதழ்',
+      groom: 'திரு. கௌசிக்',
+      bride: 'திருமதி. கலைச்செல்வி',
+    },
   },
   title: { ta: 'அன்பில் மலரும் இல்லறம்', en: 'A Lifetime of Love Begins' },
   monogram: { groom: 'G', bride: 'K' },
@@ -63,6 +72,7 @@ export const wedding = {
     couple: 'images/cinematic/couple.webp',
     opening: 'images/cinematic/opening.webp',
     openingMobile: 'images/cinematic/opening-mobile.webp',
+    manuscript: 'images/cinematic/olaichuvadi.webp',
     ceremony: 'images/cinematic/landscape.webp',
     reception: 'images/cinematic/opening.webp',
   },

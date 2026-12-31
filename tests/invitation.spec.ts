@@ -7,10 +7,25 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   await page.goto('./')
   await expect(page.locator('html')).toHaveAttribute('lang', 'ta')
   await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(
+    page.getByRole('dialog').getByRole('heading', { name: 'The Wedding Invitation', exact: true }),
+  ).toBeVisible()
+  await expect(page.locator('.opening-names')).toHaveText('R Gowshik Weds R Kalai Selvi')
+  await expect(page.locator('.manuscript-cover .olaichuvadi-art')).toHaveAttribute(
+    'src',
+    /cinematic\/olaichuvadi.webp/,
+  )
+  const inscription = page.locator('.manuscript-cover .palm-leaf-inscription')
+  await expect(inscription).toHaveAttribute('lang', 'ta')
+  await expect(inscription.locator('span')).toHaveText([
+    'திருமண அழைப்பிதழ்',
+    'திரு. கௌசிக்',
+    'திருமதி. கலைச்செல்வி',
+  ])
   await page.screenshot({ path: `test-results/opening-${testInfo.project.name}.png` })
   await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('கௌஷிக்')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('கௌசிக்')
   await page.getByRole('button', { name: 'Switch to English' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('R. Gowshik')

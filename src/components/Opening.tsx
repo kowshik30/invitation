@@ -5,9 +5,22 @@ import { useLanguage } from '../hooks/useLanguage'
 import { asset } from '../utils/helpers'
 import { wedding } from '../config/wedding.config'
 import { Modal } from './Modal'
-import { Kolam, Monogram } from './Ornaments'
+import { Kolam } from './Ornaments'
+function PalmLeafInscription() {
+  const inscription = wedding.opening.inscription
+  return (
+    <div className="palm-leaf-inscription" lang="ta">
+      <span className="inscription-title">{inscription.title}</span>
+      <span>{inscription.groom}</span>
+      <span>{inscription.bride}</span>
+    </div>
+  )
+}
+
 export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () => void }) {
   const { t, lang, setLang } = useLanguage()
+  const groomName = wedding.groom.name.en.replace(/\./g, '')
+  const brideName = wedding.bride.name.en.replace(/\./g, '')
   const [phase, setPhase] = useState(false)
   const reduced = useReducedMotion()
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -36,11 +49,18 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
       <div className="opening-inner">
         <div className="opening-top">
           <span className="eyebrow">
-            {wedding.groom.name.en} & {wedding.bride.name.en}
+            {lang === 'ta' ? 'ஓலைச்சுவடி அழைப்பு' : 'A PALM-LEAF INVITATION'}
           </span>
           <button className="text-button" onClick={() => setLang(lang === 'ta' ? 'en' : 'ta')}>
             {lang === 'ta' ? 'English' : 'தமிழ்'}
           </button>
+        </div>
+        <div className="opening-heading">
+          <h1 lang="en">{wedding.opening.heading}</h1>
+          <p className="opening-names" lang="en">
+            <span>{groomName}</span> <em>{wedding.opening.connector}</em> <span>{brideName}</span>
+          </p>
+          <p className="opening-date">{t.date}</p>
         </div>
         <div className="opening-scene">
           <Kolam />
@@ -61,23 +81,15 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
             ))}
           </div>
           <div className="manuscript">
-            <div className="manuscript-cover">
-              <div className="cover-engraving" aria-hidden="true">
-                <Kolam />
-                <Kolam />
-              </div>
-              <Monogram />
+            <div className="manuscript-cover" aria-hidden={phase}>
+              <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
+              <PalmLeafInscription />
               <div className="thread thread-a" />
               <div className="thread thread-b" />
-              <p className="eyebrow">{t.weddingInvitation}</p>
-              <p className="manuscript-date">{t.date}</p>
             </div>
-            <div className="manuscript-inside">
-              <span>
-                {wedding.groom.name.en} & {wedding.bride.name.en}
-              </span>
-              <p>{wedding.title[lang]}</p>
-              <small>{t.date}</small>
+            <div className="manuscript-inside" aria-hidden={!phase}>
+              <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
+              <PalmLeafInscription />
             </div>
           </div>
         </div>
