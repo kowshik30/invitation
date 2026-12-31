@@ -52,7 +52,7 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   }
   const wa = page.getByRole('link', { name: 'Share on WhatsApp' })
   expect(decodeURIComponent((await wa.getAttribute('href'))!)).toContain(
-    'https://kowshik30.github.io/wedding/',
+    'https://kowshik30.github.io/invitation/',
   )
   await page.getByRole('button', { name: 'Scan to open the invitation' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()

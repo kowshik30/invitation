@@ -31,7 +31,7 @@ test('essential invitation remains available without JavaScript', async ({ brows
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const page = await context.newPage()
-    await page.goto('http://127.0.0.1:5173/wedding/')
+    await page.goto('http://127.0.0.1:5173/invitation/')
     await expect(page.getByRole('heading', { name: 'R. Gowshik & R. Kalai Selvi' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Wedding directions' })).toHaveAttribute(
       'href',

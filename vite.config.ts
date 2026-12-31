@@ -5,7 +5,7 @@ import { wedding } from './src/config/wedding.config'
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 export default defineConfig({
-  base: '/wedding/',
+  base: '/invitation/',
   plugins: [
     react(),
     tailwindcss(),

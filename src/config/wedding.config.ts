@@ -84,7 +84,7 @@ export const wedding = {
     invitationCard: '',
   },
   sharing: {
-    url: 'https://kowshik30.github.io/wedding/',
+    url: 'https://kowshik30.github.io/invitation/',
     title: 'R. Gowshik & R. Kalai Selvi',
     description: 'Wedding Invitation — 12 February 2027',
     previewImage: 'images/social-preview.png',

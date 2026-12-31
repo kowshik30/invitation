@@ -12,7 +12,7 @@ try {
   let ready = false
   for (let i = 0; i < 50; i++) {
     try {
-      if ((await fetch('http://127.0.0.1:4173/wedding/')).ok) {
+      if ((await fetch('http://127.0.0.1:4173/invitation/')).ok) {
         ready = true
         break
       }
@@ -35,14 +35,14 @@ try {
   page.on('response', (response) => {
     if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`)
   })
-  await page.goto('http://127.0.0.1:4173/wedding/')
+  await page.goto('http://127.0.0.1:4173/invitation/')
   await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
   await page.getByRole('button', { name: 'Switch to English' }).click()
   assert.equal(await page.title(), 'R. Gowshik & R. Kalai Selvi | Wedding Invitation')
   const preview = await page.locator('meta[property="og:image"]').getAttribute('content')
-  assert.equal(preview, 'https://kowshik30.github.io/wedding/images/social-preview.png')
+  assert.equal(preview, 'https://kowshik30.github.io/invitation/images/social-preview.png')
   assert.equal(
-    (await page.request.get('http://127.0.0.1:4173/wedding/images/social-preview.png')).status(),
+    (await page.request.get('http://127.0.0.1:4173/invitation/images/social-preview.png')).status(),
     200,
   )
   for (const section of await page.locator('main section').all())
@@ -54,7 +54,7 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
   assert.deepEqual(errors, [])
   console.log(
-    'Production smoke passed: /wedding/ assets, local fonts, PNG metadata, bilingual content, desktop/mobile layouts, no resource or runtime errors.',
+    'Production smoke passed: /invitation/ assets, local fonts, PNG metadata, bilingual content, desktop/mobile layouts, no resource or runtime errors.',
   )
 } finally {
   await browser?.close()

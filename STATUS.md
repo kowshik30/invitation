@@ -25,7 +25,7 @@
 
 ## Preserved functionality
 
-Tamil/English switching and preference persistence; live countdown and post-ceremony state; events; exact Maps links; independent Asia/Kolkata `.ics` downloads; optional lazy native video/fullscreen; optional music with video coordination and stored preference; optional swipe/keyboard photo viewer; Google Forms / verified endpoint / WhatsApp RSVP; private wishes; WhatsApp/native/copy sharing; local QR; optional card download; native accessible dialogs; reduced motion; no-JavaScript essential information; GitHub Pages `/wedding/` base and workflow. Optional personal media and response integrations stay hidden until configured.
+Tamil/English switching and preference persistence; live countdown and post-ceremony state; events; exact Maps links; independent Asia/Kolkata `.ics` downloads; optional lazy native video/fullscreen; optional music with video coordination and stored preference; optional swipe/keyboard photo viewer; Google Forms / verified endpoint / WhatsApp RSVP; private wishes; WhatsApp/native/copy sharing; local QR; optional card download; native accessible dialogs; reduced motion; no-JavaScript essential information; GitHub Pages `/invitation/` base and workflow. Optional personal media and response integrations stay hidden until configured.
 
 ## Validation
 
@@ -36,7 +36,7 @@ Tamil/English switching and preference persistence; live countdown and post-cere
 - Axe WCAG A/AA contrast and semantic checks pass on the default Tamil page and opening on desktop/mobile.
 - Viewport matrix covers 320, 375, 390, 768, 1024, 1440 and 1920px in both languages; no page overflow.
 - Production build passed. JavaScript approximately **135 KB gzip** and CSS approximately **14 KB gzip**. All eight optimized WebPs total approximately **1.9 MB**; phone layouts select portrait backgrounds. Original PNGs are not included in `dist`.
-- Production Chrome smoke passed at `/wedding/`: correct image/font paths, PNG metadata, bilingual content, desktop/mobile layouts and no resource/runtime failures.
+- Production Chrome smoke passed at `/invitation/`: correct image/font paths, PNG metadata, bilingual content, desktop/mobile layouts and no resource/runtime failures.
 - Date scan found no obsolete wedding-year strings in application, tests, scripts, HTML, editable image text or customization documentation. Independent Flutter platform copyright notices are unrelated to the wedding and remain intact.
 - Visual review checked the three-branch roads, consistent adult character designs/attire, gold text contrast, phone composition, architectural portraits and actual generated source integration.
 - Final focused recheck after the portrait-opening and QR updates: **8 desktop/mobile tests passed**, including opening, sharing, accessibility, corrected calendars, countdown transition and character/reduced-motion checks. Production smoke was rerun successfully against the final build.
@@ -48,7 +48,7 @@ Tamil/English switching and preference persistence; live countdown and post-cere
 - Actual portraits can be supplied later to personalize the artwork; real photo overrides already work. Photos, venue photographs, gallery, optional MP4/audio/card and real RSVP/wishes endpoints remain optional.
 - Real endpoint CORS/persistence, media permissions, actual phone/Safari behavior and messaging-preview caches require review when publishing. Browser tests use Chrome desktop/mobile emulation, and automated accessibility checks are not a full assistive-technology audit.
 - Maps buttons are tested against the exact supplied URLs. External short-link redirect resolution was unavailable in this environment; verify venue arrival destinations on a phone before sharing.
-- Deployment is prepared but has not been pushed or published. Use the existing GitHub Actions Pages workflow and instructions in README.md.
+- The user reports an existing GitHub Pages deployment at `https://kowshik30.github.io/invitation/`. The repository-path correction is local and must be committed and pushed to `main` to update that deployment. Use the existing GitHub Actions Pages workflow; live behavior could not be independently accessed through the browsing tool.
 
 ## Documentation and asset sources
 
@@ -63,3 +63,7 @@ The first page now shows **The Wedding Invitation**, then **R Gowshik Weds R Kal
 Added the requested upper-leaf wording: **திருமண அழைப்பிதழ் / திரு. கௌசிக் / திருமதி. கலைச்செல்வி**, replacing the small G & K cover seal. Dark brown incised lettering, serif Tamil typography and responsive spacing keep all three lines on the palm leaf. Wording is editable in `wedding.opening.inscription`. The same inscription appears on the revealed leaf; duplicate hidden content is excluded from assistive technology. English heading/names and the rest of the invitation are unchanged. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip), accessibility and production build/smoke passed; all four focused desktop/mobile checks also passed after the final inset adjustment.
 
 Tamil name correction: the groom’s spelling is **கௌசிக்**, using **சி** in place of **ஷி**. Updated both the central name and palm-leaf inscription, matching browser assertions and documentation.
+
+## GitHub Pages repository alignment
+
+Confirmed the connected repository is `kowshik30/invitation` and the user-provided Pages URL is **https://kowshik30.github.io/invitation/**. Updated the Vite base, canonical/sharing/QR URL, HTML social metadata, browser test URLs, production smoke checks and documentation to `/invitation/`. The existing custom React/Vite deployment workflow remains in place; a Jekyll starter workflow is not required. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip) and the production build/smoke passed under `/invitation/`. These changes still need to be committed and pushed to `main` to update the published deployment.

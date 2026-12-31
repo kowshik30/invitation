@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open the printed local URL with `/wedding/` (normally http://localhost:5173/wedding/).
+Open the printed local URL with `/invitation/` (normally http://localhost:5173/invitation/).
 
 ```sh
 npm run lint
@@ -60,9 +60,9 @@ For wishes, set `wishes.enabled`, `features.wishes` and `wishes.appsScriptUrl`. 
 
 ## GitHub Pages
 
-Configured for **https://kowshik30.github.io/wedding/** with Vite base `/wedding/`. The build regenerates HTML social metadata and the JavaScript-free fallback from configuration. The included 1200 × 630 PNG social card is local artwork; replace it if changing the couple's details. Run `npm run social-preview` to regenerate the cinematic PNG from configuration and artwork using local Chrome. The lightweight SVG is a separate typographic fallback. Update `sharing.previewImage` if changing its path.
+Configured for **https://kowshik30.github.io/invitation/** with Vite base `/invitation/`. The build regenerates HTML social metadata and the JavaScript-free fallback from configuration. The included 1200 × 630 PNG social card is local artwork; replace it if changing the couple's details. Run `npm run social-preview` to regenerate the cinematic PNG from configuration and artwork using local Chrome. The lightweight SVG is a separate typographic fallback. Update `sharing.previewImage` if changing its path.
 
-1. Push the project to the `wedding` repository on the `main` branch.
+1. Push the project to the `invitation` repository on the `main` branch.
 2. In repository Settings → Pages → Build and deployment, select **GitHub Actions**.
 3. The workflow in `.github/workflows/deploy.yml` installs, validates, builds and deploys `dist`.
 4. Confirm the published URL, sharing preview and both venue links on an actual phone. Sharing previews can remain cached by messaging services.

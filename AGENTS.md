@@ -12,7 +12,7 @@ Use royal emerald #103E35, deep forest #082920, royal maroon #781D38, antique go
 
 ## Coding and animation
 
-Use strict types, reusable functional components and centralized date helpers. Resolve local media through `asset()` to preserve `/wedding/` deployment base. External integrations are opt-in and must confirm successful persistence before showing success. No secrets in client configuration. Keep motion restrained and respect reduced motion. Do not add a mandatory backend or paid API.
+Use strict types, reusable functional components and centralized date helpers. Resolve local media through `asset()` to preserve `/invitation/` deployment base. External integrations are opt-in and must confirm successful persistence before showing success. No secrets in client configuration. Keep motion restrained and respect reduced motion. Do not add a mandatory backend or paid API.
 
 ## Accessibility
 

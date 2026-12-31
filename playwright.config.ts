@@ -5,7 +5,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   use: {
-    baseURL: 'http://127.0.0.1:5173/wedding/',
+    baseURL: 'http://127.0.0.1:5173/invitation/',
     headless: true,
     launchOptions: {
       executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || '/usr/bin/google-chrome',
@@ -15,7 +15,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run dev -- --port 5173',
-    url: 'http://127.0.0.1:5173/wedding/',
+    url: 'http://127.0.0.1:5173/invitation/',
     reuseExistingServer: !process.env.CI,
   },
   projects: [
