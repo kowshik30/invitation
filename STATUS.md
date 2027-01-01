@@ -48,7 +48,7 @@ Tamil/English switching and preference persistence; live countdown and post-cere
 - Actual portraits can be supplied later to personalize the artwork; real photo overrides already work. Photos, venue photographs, gallery, optional MP4/audio/card and real RSVP/wishes endpoints remain optional.
 - Real endpoint CORS/persistence, media permissions, actual phone/Safari behavior and messaging-preview caches require review when publishing. Browser tests use Chrome desktop/mobile emulation, and automated accessibility checks are not a full assistive-technology audit.
 - Maps buttons are tested against the exact supplied URLs. External short-link redirect resolution was unavailable in this environment; verify venue arrival destinations on a phone before sharing.
-- The user reports an existing GitHub Pages deployment at `https://kowshik30.github.io/invitation/`. The repository-path correction is local and must be committed and pushed to `main` to update that deployment. Use the existing GitHub Actions Pages workflow; live behavior could not be independently accessed through the browsing tool.
+- The user reports an existing GitHub Pages deployment at `https://kowshik30.github.io/invitation/`. The repository-path correction has been committed as `54c0675` and the live `/invitation/` deployment has now been verified. Use the existing GitHub Actions Pages workflow; Live behavior was verified with direct HTTP checks and fresh Chrome sessions.
 
 ## Documentation and asset sources
 
@@ -66,4 +66,8 @@ Tamil name correction: the groom’s spelling is **கௌசிக்**, using *
 
 ## GitHub Pages repository alignment
 
-Confirmed the connected repository is `kowshik30/invitation` and the user-provided Pages URL is **https://kowshik30.github.io/invitation/**. Updated the Vite base, canonical/sharing/QR URL, HTML social metadata, browser test URLs, production smoke checks and documentation to `/invitation/`. The existing custom React/Vite deployment workflow remains in place; a Jekyll starter workflow is not required. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip) and the production build/smoke passed under `/invitation/`. These changes still need to be committed and pushed to `main` to update the published deployment.
+Confirmed the connected repository is `kowshik30/invitation` and the user-provided Pages URL is **https://kowshik30.github.io/invitation/**. Updated the Vite base, canonical/sharing/QR URL, HTML social metadata, browser test URLs, production smoke checks and documentation to `/invitation/`. The existing custom React/Vite deployment workflow remains in place; a Jekyll starter workflow is not required. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip) and the production build/smoke passed under `/invitation/`. These changes are now committed as `54c0675` and published through the successful deployment workflow.
+
+## Live deployment verified
+
+The published `https://kowshik30.github.io/invitation/` page returns HTTP 200. Its referenced JavaScript and CSS also return HTTP 200 with the correct content types. Fresh Chrome sessions at 1440 × 1000 and 390 × 844 loaded the actual public site without failed requests or JavaScript errors; tapping Open Invitation dismissed the opening dialog and revealed the main page. GitHub Actions run `53020924601` completed successfully for commit `54c0675`, and the user confirmed the website works. The obsolete `/wedding/` address returns HTTP 404; share the `/invitation/` URL.
