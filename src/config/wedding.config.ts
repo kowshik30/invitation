@@ -94,7 +94,7 @@ export const wedding = {
   features: {
     opening: true,
     invitation: true,
-    couple: true,
+    couple: false,
     events: true,
     countdown: true,
     film: true,

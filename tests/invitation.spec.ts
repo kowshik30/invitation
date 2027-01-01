@@ -33,6 +33,7 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   await expect(page.locator('.hero-date')).toContainText('12 February 2027')
   await expect(page.getByRole('heading', { name: 'Every moment, a little closer' })).toBeVisible()
   await expect(page.locator('#film,#gallery,#rsvp,#wishes,.music-button')).toHaveCount(0)
+  await expect(page.locator('#couple, a[href="#couple"]')).toHaveCount(0)
   const cards = page.locator('.event-card')
   await expect(cards).toHaveCount(2)
   await expect(cards.nth(0).getByRole('link', { name: 'Get directions' })).toHaveAttribute(

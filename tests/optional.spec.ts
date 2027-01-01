@@ -33,6 +33,7 @@ test('optional gallery, responses, feature flags and music/video coordination', 
     features: {
       ...wedding.features,
       opening: false,
+      couple: true,
       invitation: false,
       events: false,
       location: false,

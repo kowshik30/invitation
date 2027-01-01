@@ -17,7 +17,7 @@ test('layout fits small phones, tablets and large desktops in both languages', a
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         `${width}px, ${lang}`,
       ).toBe(true)
-      for (const id of ['home', 'invitation', 'couple', 'events', 'location'])
+      for (const id of ['home', 'invitation', 'events', 'location'])
         await expect(page.locator(`#${id}`)).toBeAttached()
       expect(
         await page

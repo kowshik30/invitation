@@ -77,3 +77,7 @@ The published `https://kowshik30.github.io/invitation/` page returns HTTP 200. I
 The palm-leaf inscription now reads **திருவளர்ச்செல்வன் ரெ. கௌசிக்** and **திருவளர்ச்செல்வி இரா. கலைச்செல்வி**. The groom’s centralized Tamil name is **ரெ. கௌசிக்**, with the initial representing Renganathan; all Tamil sections inherit it. No parent/family fields were populated from this clarification. Lint, TypeScript, all 10 unit tests, desktop/mobile opening checks and production build/smoke passed. This wording change is local and not yet published.
 
 Bride’s palm-leaf inscription now includes her existing Tamil initial: **திருவளர்ச்செல்வி இரா. கலைச்செல்வி**. This matches her centralized Tamil name; the groom’s **ரெ.** initial is retained.
+
+## Couple section removed from the invitation
+
+Disabled `features.couple` in the centralized configuration. The dedicated couple portraits and romantic introduction section are removed from the rendered site, together with the English and Tamil navigation link. The hero’s wedding artwork and names remain. Existing optional-component tests explicitly enable the section only in their isolated test fixture; default layout checks expect it to be absent. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip) and production build/smoke passed. Publishing requires a commit and push to `main`.
