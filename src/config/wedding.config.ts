@@ -79,7 +79,11 @@ export const wedding = {
   media: {
     video: '',
     videoPoster: '',
-    music: '',
+    music: 'audio/invitation-soundtrack.mp3',
+    // The opening cue plays once; subsequent loops start at the instrumental.
+    musicLoopStart: 2.3,
+    musicVolume: 0.2,
+    openingVolume: 0.4,
     gallery: [] as { src: string; alt: Localized }[],
     invitationCard: '',
   },

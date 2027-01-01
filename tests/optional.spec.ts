@@ -42,6 +42,7 @@ test('optional gallery, responses, feature flags and music/video coordination', 
     media: {
       ...wedding.media,
       music: 'audio/test-silence.wav',
+      musicLoopStart: 0,
       video: 'videos/test-silent.mp4',
       gallery: [
         { src: 'images/social-preview.svg', alt: { ta: 'அழைப்பிதழ்', en: 'Invitation card' } },

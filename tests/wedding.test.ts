@@ -58,7 +58,6 @@ describe('Wedding dates and navigation', () => {
   })
   it('does not enable unconfigured personal media or response collection', () => {
     expect(wedding.media.video).toBe('')
-    expect(wedding.media.music).toBe('')
     expect(wedding.media.gallery).toHaveLength(0)
     expect(wedding.rsvp.enabled).toBe(false)
     expect(wedding.wishes.enabled).toBe(false)

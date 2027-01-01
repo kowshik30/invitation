@@ -38,6 +38,15 @@ try {
   await page.goto('http://127.0.0.1:4173/invitation/')
   await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
   await page.getByRole('button', { name: 'Switch to English' }).click()
+  await page.getByRole('button', { name: 'Mute music' }).waitFor()
+  assert.equal(await page.locator('.music-button').getAttribute('aria-pressed'), 'true')
+  const soundtrack = await page.request.get(
+    'http://127.0.0.1:4173/invitation/audio/invitation-soundtrack.mp3',
+  )
+  assert.equal(soundtrack.status(), 200)
+  assert.ok((await soundtrack.body()).length > 900000, 'Soundtrack is deployed in dist')
+  await page.getByRole('button', { name: 'Mute music' }).click()
+  assert.equal(await page.locator('.music-button').getAttribute('aria-pressed'), 'false')
   assert.equal(await page.title(), 'R. Gowshik & R. Kalai Selvi | Wedding Invitation')
   const preview = await page.locator('meta[property="og:image"]').getAttribute('content')
   assert.equal(preview, 'https://kowshik30.github.io/invitation/images/social-preview.png')
@@ -54,7 +63,7 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
   assert.deepEqual(errors, [])
   console.log(
-    'Production smoke passed: /invitation/ assets, local fonts, PNG metadata, bilingual content, desktop/mobile layouts, no resource or runtime errors.',
+    'Production smoke passed: /invitation/ assets, soundtrack and mute control, local fonts, PNG metadata, bilingual content, desktop/mobile layouts, no resource or runtime errors.',
   )
 } finally {
   await browser?.close()

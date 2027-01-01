@@ -34,7 +34,7 @@ These temple and reception scenes are **illustrations**, never actual photograph
 | `public/fonts/*-OFL.txt`                     | SIL Open Font License notices for locally bundled Cormorant Garamond, Noto Serif Tamil and Inter.                                                                                     |
 | `public/licenses/*-LICENSE.txt`              | Bundled runtime library license notices, including Lucide, React, Motion and QR code implementation.                                                                                  |
 
-The generated artwork follows the image-generation service's applicable output terms; it is original project artwork, not third-party stock claimed under an invented license. No soundtrack or musical composition was generated or added. Optional music/video/photo-gallery/response integrations remain unconfigured unless supplied by the user.
+The generated artwork follows the image-generation service's applicable output terms; it is original project artwork, not third-party stock claimed under an invented license. The original soundtrack was generated with Sound for this invitation at the user's request; see the audio provenance below. Optional video/photo-gallery/response integrations remain unconfigured unless supplied by the user.
 
 ## Replacing or personalizing assets
 
@@ -56,6 +56,12 @@ Set `groom.photo` / `bride.photo` for real portraits. They override generated ch
 Use paths relative to `public`, with no `/public/` prefix. The site resolves the GitHub Pages base automatically. Gallery and film are hidden when unconfigured; media failures are communicated. For a new published URL or date, change configuration, run `npm run social-preview`, then rebuild. To publish a different preview image, change `sharing.previewImage`.
 
 Record source, author, rights/permission and subject consent here for every added real photograph, recording or film. No copyrighted film music is supplied or needed.
+
+## Original invitation soundtrack
+
+`public/audio/invitation-soundtrack.mp3` is a 62.3-second original Sound-generated instrumental/effect recording, encoded at 128 kbps (about 1 MB). The brief requests a palm-leaf unfolding sound and delicate bell for the first 2.3 seconds, followed by mild Tamil wedding instrumentation with flute, veena, restrained nadaswaram, tanpura and light mridangam. No song, artist, commercial recording, chant, speech or protected melody was used as a reference. Sound output is subject to the service's applicable output terms; no third-party license is invented.
+
+The final WAV and generation/editing details are in [artwork/audio](artwork/audio/README.md). Original WAV and matching continuation are retained privately in ignored `.local/audio-sources/`; neither the continuation nor download credentials are deployed. Playback begins only on interaction, uses one player, respects remembered mute and video suspension, and skips the opening cue on subsequent loops. Physical-phone listening remains a release check.
 
 ## Olaichuvadi opening refinement
 
