@@ -101,9 +101,7 @@ test('skipping stays silent and a missing soundtrack shows an honest error', asy
   await page.goto('./')
   await page.getByRole('button', { name: 'Skip animation' }).click()
   expect((await audioState(page)).paused).toBe(true)
-  await page.route('**/audio/invitation-soundtrack.mp3', (route) =>
-    route.fulfill({ status: 404, body: '' }),
-  )
+  await page.route(`**/${wedding.media.music}`, (route) => route.fulfill({ status: 404, body: '' }))
   await page.reload()
   await expect(page.locator('.audio-status[role="status"]')).toHaveText(
     'Music is unavailable right now.',

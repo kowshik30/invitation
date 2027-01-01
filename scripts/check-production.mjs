@@ -41,7 +41,7 @@ try {
   await page.getByRole('button', { name: 'Mute music' }).waitFor()
   assert.equal(await page.locator('.music-button').getAttribute('aria-pressed'), 'true')
   const soundtrack = await page.request.get(
-    'http://127.0.0.1:4173/invitation/audio/invitation-soundtrack.mp3',
+    'http://127.0.0.1:4173/invitation/audio/tamil-marriage-invitation.mp3',
   )
   assert.equal(soundtrack.status(), 200)
   assert.ok((await soundtrack.body()).length > 900000, 'Soundtrack is deployed in dist')
