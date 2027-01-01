@@ -67,9 +67,9 @@ export const wedding = {
   artwork: {
     landscape: 'images/cinematic/landscape.webp',
     landscapeMobile: 'images/cinematic/landscape-mobile.webp',
-    groom: 'images/cinematic/groom.webp',
+    groom: 'images/cinematic/groom-brown.webp',
     bride: 'images/cinematic/bride.webp',
-    couple: 'images/cinematic/couple.webp',
+    couple: 'images/cinematic/couple-brown.webp',
     opening: 'images/cinematic/opening.webp',
     openingMobile: 'images/cinematic/opening-mobile.webp',
     manuscript: 'images/cinematic/olaichuvadi.webp',

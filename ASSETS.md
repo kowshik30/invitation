@@ -10,8 +10,8 @@ Original PNGs are saved in `artwork/originals/`. Optimized, alpha-preserving Web
 
 | Final deployed path                             | Dimensions  | Approximate size | Use                                                                                                            |
 | ----------------------------------------------- | ----------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
-| `public/images/cinematic/couple.webp`           | 960 × 1280  | 296 KB           | Consistent full-body handholding couple; hero, romantic illustration and social card                           |
-| `public/images/cinematic/groom.webp`            | 800 × 1200  | 111 KB           | Groom approach character and architectural portrait                                                            |
+| `public/images/cinematic/couple-brown.webp`     | 960 × 1280  | 250 KB           | Consistent full-body handholding couple; hero, romantic illustration and social card                           |
+| `public/images/cinematic/groom-brown.webp`      | 800 × 1200  | 128 KB           | Groom approach character and architectural portrait                                                            |
 | `public/images/cinematic/bride.webp`            | 800 × 1200  | 172 KB           | Bride approach character and architectural portrait                                                            |
 | `public/images/cinematic/landscape.webp`        | 1672 × 941  | 428 KB           | Desktop sunrise, Tamil temple, fields and exactly three-branch Y road; illustrative ceremony banner            |
 | `public/images/cinematic/landscape-mobile.webp` | 1024 × 1536 | 360 KB           | Re-composed portrait landscape with centered Y road for phones                                                 |
@@ -62,3 +62,9 @@ Record source, author, rights/permission and subject consent here for every adde
 `public/images/cinematic/olaichuvadi.webp` is an original built-in image_gen palm-leaf bundle, optimized to 1800px wide with transparency. The source is `artwork/originals/olaichuvadi.png`. It replaces the wooden notebook-style cover with a long, narrow stack of dried palm leaves, natural rounded ends, lengthwise grain and two binding holes. Text and red threads are live HTML/CSS. The opening now displays “The Wedding Invitation” followed by “R Gowshik Weds R Kalai Selvi”; the title and connector are configurable. See the prompt set in `artwork/PROMPTS.md`.
 
 The upper palm leaf now carries live, configurable Tamil lettering in dark engraved-ink styling: **திருமண அழைப்பிதழ்**, **திருவளர்ச்செல்வன் ரெ. கௌசிக்**, **திருவளர்ச்செல்வி இரா. கலைச்செல்வி**. This is readable Tamil typesetting styled to resemble an aged inscription; no new raster asset or historical-script claim is involved. The text is retained on the revealed leaf and remains Tamil when the interface language changes.
+
+## Groom complexion refinement
+
+At the user’s request, the groom’s exposed skin was edited to a slightly deeper warm medium-brown tone using the built-in image_gen tool, with the original pair and individual groom as edit targets. The edited couple was used as the skin-tone reference for the individual groom, preserving a consistent identity across the journey and settled hero. The aim was a subtle skin-only adjustment with ivory garments, gold lighting, pose and the bride retained. No global CSS filter was applied.
+
+Current files: `public/images/cinematic/groom-brown.webp` and `public/images/cinematic/couple-brown.webp`. Alpha-preserving PNG sources are `artwork/originals/groom-brown.png` and `artwork/originals/couple-brown.png`. Original PNGs remain unchanged; baseline WebPs retain their old public filenames for cached pages, while the current configuration uses only the new versioned files. The social sharing PNG is regenerated from the current couple artwork. The dedicated Couple section remains disabled. Full edit prompts and input roles are recorded in `artwork/PROMPTS.md`.

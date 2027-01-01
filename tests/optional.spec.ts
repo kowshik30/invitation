@@ -107,7 +107,7 @@ test('optional gallery, responses, feature flags and music/video coordination', 
   await expect(page.locator('#couple .portrait-placeholder')).toHaveCount(0)
   await expect(page.locator('#couple .portrait-card img').first()).toHaveAttribute(
     'src',
-    /cinematic\/groom.webp/,
+    /cinematic\/groom-brown.webp/,
   )
   await expect(page.locator('#film,#gallery,#rsvp,#wishes')).toHaveCount(4)
   await page.getByRole('button', { name: 'Invitation card', exact: true }).click()

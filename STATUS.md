@@ -81,3 +81,7 @@ Bride’s palm-leaf inscription now includes her existing Tamil initial: **த�
 ## Couple section removed from the invitation
 
 Disabled `features.couple` in the centralized configuration. The dedicated couple portraits and romantic introduction section are removed from the rendered site, together with the English and Tamil navigation link. The hero’s wedding artwork and names remain. Existing optional-component tests explicitly enable the section only in their isolated test fixture; default layout checks expect it to be absent. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip) and production build/smoke passed. Publishing requires a commit and push to `main`.
+
+## Groom complexion update
+
+Edited the groom’s illustrated skin to a slightly deeper warm medium-brown tone in the individual and paired artwork, using the built-in image-generation editor and a shared color reference. New source PNGs and optimized WebPs are saved, original sources retained, and configuration points to the new files. The Couple section stays disabled. The sharing preview was regenerated from the new couple artwork. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip), and production build/smoke passed. Visual review confirmed the selected warm-brown rendering in the source artwork and sharing card. This change is local and not yet published.
