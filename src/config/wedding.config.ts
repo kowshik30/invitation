@@ -79,7 +79,7 @@ export const wedding = {
   media: {
     video: '',
     videoPoster: '',
-    music: 'audio/tamil-marriage-invitation.mp3',
+    music: 'audio/mangala-isai-invitation.mp3',
     // The opening cue plays once; subsequent loops start at the instrumental.
     musicLoopStart: 2.3,
     musicVolume: 0.2,

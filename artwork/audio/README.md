@@ -1,6 +1,18 @@
-# Tamil marriage invitation soundtrack
+# Supplied Mangala Isai invitation soundtrack
 
-The active files are `tamil-marriage-invitation.wav` and `../../public/audio/tamil-marriage-invitation.mp3`. The opening's first 2.3 seconds are preserved from the earlier original Sound-generated palm-leaf cue. The background is a newly generated Sound instrumental, replacing the earlier flute/veena-led arrangement at the user's request.
+Active files: `mangala-isai-invitation.wav` and `../../public/audio/mangala-isai-invitation.mp3`.
+
+Background source: the user supplied `Divine Nadaswaram & Thavil Music 🙏 Traditional South Indian Mangala Isai  #shortsbeta.mp3` from their Downloads folder. Its embedded artist tag credits Sounds of India. Attribution is recorded from source metadata; no independent license or ownership claim is made. The original remains untouched. No external recording was fetched, no missing music was reconstructed, and no new music was generated for this edit.
+
+The final soundtrack preserves the 2.3-second original Sound-generated opening cue from `invitation-soundtrack.wav`, followed by all 30.046625 decoded seconds of the supplied recording. FFmpeg normalizes the supplied music toward -20 LUFS / -2 dBTP, applies a 100 ms entrance fade and 300 ms ending fade, and encodes an audio-only 128 kbps stereo MP3. The opening cue uses a 60 ms exit fade. The supplied file's embedded cover art and promotional metadata are omitted from the website export; its artist credit is retained in the MP3 comment and here.
+
+The combined PCM duration is 32.346625 seconds, peak is -2.00 dBFS and RMS is -25.22 dBFS. The deployed MP3 is 518,589 bytes and decodes without errors. Music loops from 2.3 seconds, so only the supplied recording repeats. Tap-to-play, remembered mute, silent Skip/reload and video coordination are unchanged.
+
+Listening is unavailable in this tool environment. Decode, levels and browser playback are checked, but perceptual transitions and physical iPhone/Android playback need a phone listening check. Earlier generated exports below remain for provenance and cached pages; they are not the active background.
+
+# Earlier Sound-generated version (inactive)
+
+The previous files are `tamil-marriage-invitation.wav` and `../../public/audio/tamil-marriage-invitation.mp3`. That version preserved the opening's first 2.3 seconds from the earlier original Sound-generated palm-leaf cue and used a newly generated Sound instrumental to replace the earlier flute/veena-led arrangement. It has now been superseded by the supplied recording described above.
 
 The new 60-second generation brief requests traditional Tamil Nadu marriage mangala isai: prominent expressive nadaswaram, a second answering nadaswaram, gently played thavil, a sustained shruti drone and tiny bronze tala cymbal accents. The pulse is a relaxed 78 BPM, warm and auspicious, with soft dynamics suited to invitation text. The prompt explicitly requests a new original melody, no existing wedding tune, film-song arrangement, devotional piece, voices, chanting, speech or electronic beat. No external recordings were fetched or referenced.
 

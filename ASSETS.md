@@ -57,11 +57,11 @@ Use paths relative to `public`, with no `/public/` prefix. The site resolves the
 
 Record source, author, rights/permission and subject consent here for every added real photograph, recording or film. No copyrighted film music is supplied or needed.
 
-## Original invitation soundtrack
+## Invitation soundtrack from the supplied recording
 
-`public/audio/tamil-marriage-invitation.mp3` is the active soundtrack, encoded at 128 kbps (about 1 MB). It preserves the first 2.3 seconds of the original palm-leaf opening cue, followed by a new Sound-generated Tamil marriage instrumental. The new brief foregrounds traditional nadaswaram and gently played thavil, with a shruti drone and tiny tala cymbal accents at a relaxed 78 BPM. No song, artist, commercial recording, chant, speech or protected melody was used as a reference. Sound output is subject to the service's applicable output terms; no third-party license is invented. The earlier `invitation-soundtrack.mp3` remains available for cached pages but is no longer selected by configuration.
+`public/audio/mangala-isai-invitation.mp3` is the active soundtrack, encoded at 128 kbps (518,589 bytes). It preserves the first 2.3 seconds of the original Sound-generated palm-leaf opening cue, followed by the user's supplied **Divine Nadaswaram & Thavil Music 🙏 Traditional South Indian Mangala Isai #shortsbeta.mp3** recording. The source's embedded artist tag credits **Sounds of India**; this is metadata from the supplied file, not an independently verified ownership or license claim. The original download is untouched. No external music was fetched and no replacement music was generated for this edit. Previous generated exports remain available for cached pages but are no longer selected by configuration.
 
-The final WAV and generation/editing details are in [artwork/audio](artwork/audio/README.md). Original WAV and matching continuation are retained privately in ignored `.local/audio-sources/`; neither the continuation nor download credentials are deployed. Playback begins only on interaction, uses one player, respects remembered mute and video suspension, and skips the opening cue on subsequent loops. Physical-phone listening remains a release check.
+The final WAV and source/editing details are in [artwork/audio](artwork/audio/README.md). Earlier generated WAVs and matching continuations are retained privately in ignored `.local/audio-sources/`; continuations and download credentials are not deployed. Playback begins only on interaction, uses one player, respects remembered mute and video suspension, and skips the opening cue on subsequent loops. Physical-phone listening remains a release check.
 
 ## Olaichuvadi opening refinement
 
