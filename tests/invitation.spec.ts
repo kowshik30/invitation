@@ -19,13 +19,13 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   await expect(inscription).toHaveAttribute('lang', 'ta')
   await expect(inscription.locator('span')).toHaveText([
     'திருமண அழைப்பிதழ்',
-    'திரு. கௌசிக்',
-    'திருமதி. கலைச்செல்வி',
+    'திருவளர்ச்செல்வன் ரெ. கௌசிக்',
+    'திருவளர்ச்செல்வி இரா. கலைச்செல்வி',
   ])
   await page.screenshot({ path: `test-results/opening-${testInfo.project.name}.png` })
   await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('கௌசிக்')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('ரெ. கௌசிக்')
   await page.getByRole('button', { name: 'Switch to English' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('R. Gowshik')

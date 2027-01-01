@@ -12,7 +12,7 @@ export type WeddingEvent = {
 }
 export const wedding = {
   groom: {
-    name: { en: 'R. Gowshik', ta: 'இரா. கௌசிக்' },
+    name: { en: 'R. Gowshik', ta: 'ரெ. கௌசிக்' },
     qualification: 'M.Sc., Ph.D. (Pursuing)',
     photo: '',
     parents: { ta: '', en: '' },
@@ -28,8 +28,8 @@ export const wedding = {
     connector: 'Weds',
     inscription: {
       title: 'திருமண அழைப்பிதழ்',
-      groom: 'திரு. கௌசிக்',
-      bride: 'திருமதி. கலைச்செல்வி',
+      groom: 'திருவளர்ச்செல்வன் ரெ. கௌசிக்',
+      bride: 'திருவளர்ச்செல்வி இரா. கலைச்செல்வி',
     },
   },
   title: { ta: 'அன்பில் மலரும் இல்லறம்', en: 'A Lifetime of Love Begins' },

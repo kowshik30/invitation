@@ -60,7 +60,7 @@ The first page now shows **The Wedding Invitation**, then **R Gowshik Weds R Kal
 
 ## Tamil palm-leaf inscription
 
-Added the requested upper-leaf wording: **திருமண அழைப்பிதழ் / திரு. கௌசிக் / திருமதி. கலைச்செல்வி**, replacing the small G & K cover seal. Dark brown incised lettering, serif Tamil typography and responsive spacing keep all three lines on the palm leaf. Wording is editable in `wedding.opening.inscription`. The same inscription appears on the revealed leaf; duplicate hidden content is excluded from assistive technology. English heading/names and the rest of the invitation are unchanged. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip), accessibility and production build/smoke passed; all four focused desktop/mobile checks also passed after the final inset adjustment.
+Added the requested upper-leaf wording: **திருமண அழைப்பிதழ் / திருவளர்ச்செல்வன் ரெ. கௌசிக் / திருவளர்ச்செல்வி இரா. கலைச்செல்வி**, replacing the small G & K cover seal. Dark brown incised lettering, serif Tamil typography and responsive spacing keep all three lines on the palm leaf. Wording is editable in `wedding.opening.inscription`. The same inscription appears on the revealed leaf; duplicate hidden content is excluded from assistive technology. English heading/names and the rest of the invitation are unchanged. Lint, TypeScript, 10 unit tests, 15 browser tests (one intentional duplicate skip), accessibility and production build/smoke passed; all four focused desktop/mobile checks also passed after the final inset adjustment.
 
 Tamil name correction: the groom’s spelling is **கௌசிக்**, using **சி** in place of **ஷி**. Updated both the central name and palm-leaf inscription, matching browser assertions and documentation.
 
@@ -71,3 +71,9 @@ Confirmed the connected repository is `kowshik30/invitation` and the user-provid
 ## Live deployment verified
 
 The published `https://kowshik30.github.io/invitation/` page returns HTTP 200. Its referenced JavaScript and CSS also return HTTP 200 with the correct content types. Fresh Chrome sessions at 1440 × 1000 and 390 × 844 loaded the actual public site without failed requests or JavaScript errors; tapping Open Invitation dismissed the opening dialog and revealed the main page. GitHub Actions run `53020924601` completed successfully for commit `54c0675`, and the user confirmed the website works. The obsolete `/wedding/` address returns HTTP 404; share the `/invitation/` URL.
+
+## Traditional honorifics and groom’s Tamil initial
+
+The palm-leaf inscription now reads **திருவளர்ச்செல்வன் ரெ. கௌசிக்** and **திருவளர்ச்செல்வி இரா. கலைச்செல்வி**. The groom’s centralized Tamil name is **ரெ. கௌசிக்**, with the initial representing Renganathan; all Tamil sections inherit it. No parent/family fields were populated from this clarification. Lint, TypeScript, all 10 unit tests, desktop/mobile opening checks and production build/smoke passed. This wording change is local and not yet published.
+
+Bride’s palm-leaf inscription now includes her existing Tamil initial: **திருவளர்ச்செல்வி இரா. கலைச்செல்வி**. This matches her centralized Tamil name; the groom’s **ரெ.** initial is retained.
