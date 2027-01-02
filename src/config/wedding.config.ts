@@ -31,6 +31,10 @@ export const wedding = {
       groom: 'திருவளர்ச்செல்வன் ரெ. கௌசிக்',
       bride: 'திருவளர்ச்செல்வி இரா. கலைச்செல்வி',
     },
+    revealedInscription: {
+      lines: ['செம்புலப் பெயல்நீர் போல', 'அன்புடை நெஞ்சம் தாம் கலந்தனவே.'],
+      source: 'குறுந்தொகை',
+    },
   },
   title: { ta: 'அன்புடை நெஞ்சம் தாம் கலந்தனவே', en: 'A Lifetime of Love Begins' },
   monogram: { groom: 'G', bride: 'K' },

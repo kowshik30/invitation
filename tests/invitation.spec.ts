@@ -24,6 +24,19 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   ])
   await page.screenshot({ path: `test-results/opening-${testInfo.project.name}.png` })
   await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
+  await expect(page.locator('.manuscript-cover')).toHaveAttribute('aria-hidden', 'true')
+  await expect(page.locator('.manuscript-inside')).toHaveAttribute('aria-hidden', 'false')
+  const verse = page.locator('.manuscript-inside .palm-leaf-verse')
+  await expect(verse).toHaveAttribute('lang', 'ta')
+  await expect(verse.locator('span')).toHaveText([
+    'செம்புலப் பெயல்நீர் போல',
+    'அன்புடை நெஞ்சம் தாம் கலந்தனவே.',
+  ])
+  await expect(verse.locator('cite')).toHaveText('— குறுந்தொகை')
+  await page.screenshot({
+    path: `test-results/revealed-olaichuvadi-${testInfo.project.name}.png`,
+    animations: 'disabled',
+  })
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('ரெ. கௌசிக்')
   await page.getByRole('button', { name: 'Switch to English' }).click()

@@ -17,6 +17,18 @@ function PalmLeafInscription() {
   )
 }
 
+function PalmLeafVerse() {
+  const verse = wedding.opening.revealedInscription
+  return (
+    <blockquote className="palm-leaf-inscription palm-leaf-verse" lang="ta">
+      {verse.lines.map((line) => (
+        <span key={line}>{line}</span>
+      ))}
+      <cite className="inscription-source">— {verse.source}</cite>
+    </blockquote>
+  )
+}
+
 export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () => void }) {
   const { t, lang, setLang } = useLanguage()
   const groomName = wedding.groom.name.en.replace(/\./g, '')
@@ -89,7 +101,7 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
             </div>
             <div className="manuscript-inside" aria-hidden={!phase}>
               <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
-              <PalmLeafInscription />
+              <PalmLeafVerse />
             </div>
           </div>
         </div>
