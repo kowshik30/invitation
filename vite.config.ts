@@ -12,16 +12,36 @@ export default defineConfig({
     {
       name: 'wedding-metadata',
       transformIndexHtml(html) {
+        const image = new URL(wedding.sharing.previewImage, wedding.sharing.url).href
+        const socialTitle = `Wedding Invitation | ${wedding.sharing.title}`
         const tags: Record<string, string> = {
-          'og:title': wedding.sharing.title,
+          'og:title': socialTitle,
           'og:description': wedding.sharing.description,
           'og:url': wedding.sharing.url,
-          'og:image': new URL(wedding.sharing.previewImage, wedding.sharing.url).href,
+          'og:image': image,
+          'og:image:secure_url': image,
+          'og:image:type': 'image/jpeg',
+          'og:image:width': '1200',
+          'og:image:height': '630',
+          'og:image:alt': wedding.sharing.previewAlt,
+          'og:site_name': `${wedding.sharing.title} Wedding Invitation`,
+          'og:locale': 'en_IN',
         }
         for (const [property, content] of Object.entries(tags))
           html = html.replace(
             new RegExp(`(<meta property="${property}" content=")[^"]*("\\s*/?>)`),
             () => `<meta property="${property}" content="${escape(content)}" />`,
+          )
+        const twitter: Record<string, string> = {
+          'twitter:title': socialTitle,
+          'twitter:description': wedding.sharing.description,
+          'twitter:image': image,
+          'twitter:image:alt': wedding.sharing.previewAlt,
+        }
+        for (const [name, content] of Object.entries(twitter))
+          html = html.replace(
+            new RegExp(`(<meta name="${name}" content=")[^"]*("\\s*/?>)`),
+            () => `<meta name="${name}" content="${escape(content)}" />`,
           )
         const date = (value: string) =>
           new Intl.DateTimeFormat('en-GB', {

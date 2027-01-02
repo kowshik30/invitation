@@ -111,3 +111,9 @@ Validation passed: lint, strict TypeScript, 10 unit tests, build, 21 desktop/mob
 ## Tamil reception place-name correction
 
 Corrected the centralized Tamil reception location to **ஏகிரிமங்கலம், திருச்சி, தமிழ்நாடு** as supplied by the user. Both the reception card and location link inherit this spelling. Lint, strict TypeScript, 10 unit tests, production build and 21 browser tests (one intentional duplicate skip) passed. Reviewed the Tamil mobile screenshot. This correction is local and requires a commit/push to publish.
+
+## Illustrated invitation sharing preview
+
+Added `public/images/wedding-invitation-preview.jpg`, a 1200 × 630, 132,938-byte sharing card rendered from the existing artwork. Both illustrated faces are centered for square crops, with a large Wedding Invitation heading, configured names and wedding date. The old PNG stays available for existing links. `sharing.previewImage` now points to the new JPEG; metadata includes an explicit invitation title, image type/dimensions/alt text/HTTPS URL, and matching Twitter large-image fields in static HTML. WhatsApp/native share text now explicitly says Wedding Invitation in the selected language. No source illustration was retouched or regenerated.
+
+Validation passed: lint, strict TypeScript, 10 unit tests, build, 21 desktop/mobile browser tests (one intentional duplicate skip), and production smoke. Reviewed the generated card. Production checks verified a crawler-style request sees the image metadata without JavaScript, the image returns JPEG content with the correct dimensions and stays below 300 KB, and the regular invitation/audio flows still work. The live page inspected with a WhatsApp user agent still points to the previous PNG; the new card is local and requires a commit/push to `main` for deployment. A real messaging-app preview has not been verified, and existing shares may retain cached previews.

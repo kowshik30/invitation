@@ -60,7 +60,7 @@ For wishes, set `wishes.enabled`, `features.wishes` and `wishes.appsScriptUrl`. 
 
 ## GitHub Pages
 
-Configured for **https://kowshik30.github.io/invitation/** with Vite base `/invitation/`. The build regenerates HTML social metadata and the JavaScript-free fallback from configuration. The included 1200 × 630 PNG social card is local artwork; replace it if changing the couple's details. Run `npm run social-preview` to regenerate the cinematic PNG from configuration and artwork using local Chrome. The lightweight SVG is a separate typographic fallback. Update `sharing.previewImage` if changing its path.
+Configured for **https://kowshik30.github.io/invitation/** with Vite base `/invitation/`. The build generates static Open Graph and Twitter image metadata plus the JavaScript-free fallback from configuration. The active 1200 × 630 JPEG card shows the illustrated couple, a prominent Wedding Invitation heading, names and date. Both faces remain in the central square if a messaging app crops the card. Run `npm run social-preview` to regenerate `sharing.previewImage` from the existing artwork and configuration using local Chrome; deploy the resulting JPEG with the site. Keep the image URL public and absolute in metadata. The previous PNG and SVG remain available for cached links. Image URL, description and alt text live in `sharing`. Structured image metadata follows the [Open Graph protocol](https://ogp.me/).
 
 1. Push the project to the `invitation` repository on the `main` branch.
 2. In repository Settings → Pages → Build and deployment, select **GitHub Actions**.

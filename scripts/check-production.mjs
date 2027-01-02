@@ -1,4 +1,4 @@
-/* global document, innerWidth */
+/* global document, innerWidth, Image */
 import { chromium } from '@playwright/test'
 import { spawn } from 'node:child_process'
 import assert from 'node:assert/strict'
@@ -50,10 +50,38 @@ try {
   assert.equal(await page.locator('.music-button').getAttribute('aria-pressed'), 'false')
   assert.equal(await page.title(), 'R. Gowshik & R. Kalai Selvi | Wedding Invitation')
   const preview = await page.locator('meta[property="og:image"]').getAttribute('content')
-  assert.equal(preview, 'https://kowshik30.github.io/invitation/images/social-preview.png')
   assert.equal(
-    (await page.request.get('http://127.0.0.1:4173/invitation/images/social-preview.png')).status(),
-    200,
+    preview,
+    'https://kowshik30.github.io/invitation/images/wedding-invitation-preview.jpg',
+  )
+  const previewPath = new URL(preview).pathname
+  const previewResponse = await page.request.get(`http://127.0.0.1:4173${previewPath}`)
+  assert.equal(previewResponse.status(), 200)
+  assert.match(previewResponse.headers()['content-type'], /image\/jpeg/)
+  assert.ok((await previewResponse.body()).length < 300000, 'Sharing card remains lightweight')
+  assert.deepEqual(
+    await page.evaluate(async (path) => {
+      const image = new Image()
+      image.src = path
+      await image.decode()
+      return [image.naturalWidth, image.naturalHeight]
+    }, previewPath),
+    [1200, 630],
+  )
+  // Crawlers must see the same card in static HTML without executing React.
+  const crawler = await page.request.get('http://127.0.0.1:4173/invitation/', {
+    headers: { 'user-agent': 'WhatsApp/2.0' },
+  })
+  const crawlerHtml = await crawler.text()
+  assert.ok(crawlerHtml.includes(`property="og:image" content="${preview}"`))
+  assert.ok(crawlerHtml.includes('property="og:image:type" content="image/jpeg"'))
+  assert.ok(crawlerHtml.includes('property="og:image:width" content="1200"'))
+  assert.ok(crawlerHtml.includes('property="og:image:height" content="630"'))
+  assert.ok(crawlerHtml.includes('property="og:title" content="Wedding Invitation |'))
+  assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'), preview)
+  assert.match(
+    await page.locator('meta[property="og:image:alt"]').getAttribute('content'),
+    /bride and groom/,
   )
   for (const section of await page.locator('main section').all())
     await section.scrollIntoViewIfNeeded()
@@ -64,7 +92,7 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
   assert.deepEqual(errors, [])
   console.log(
-    'Production smoke passed: /invitation/ assets, soundtrack and mute control, local fonts, PNG metadata, bilingual content, desktop/mobile layouts, no resource or runtime errors.',
+    'Production smoke passed: static crawler metadata, lightweight JPEG invitation card, /invitation/ assets, soundtrack and mute control, local fonts, bilingual content, desktop/mobile layouts, no resource or runtime errors.',
   )
 } finally {
   await browser?.close()

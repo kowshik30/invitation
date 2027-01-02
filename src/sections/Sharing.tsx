@@ -12,7 +12,7 @@ export function Sharing() {
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState(false)
   const [shareError, setShareError] = useState(false)
-  const shareText = `${wedding.sharing.title}\n${wedding.title[lang]}\n${t.date}`
+  const shareText = `${t.weddingInvitation}\n${wedding.sharing.title}\n${t.date}`
   async function copy() {
     try {
       await navigator.clipboard.writeText(wedding.sharing.url)

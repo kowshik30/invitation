@@ -90,8 +90,11 @@ export const wedding = {
   sharing: {
     url: 'https://kowshik30.github.io/invitation/',
     title: 'R. Gowshik & R. Kalai Selvi',
-    description: 'Wedding Invitation — 12 February 2027',
-    previewImage: 'images/social-preview.png',
+    description:
+      'Wedding Invitation · 12 February 2027 · Tiruchirappalli, Tamil Nadu. We warmly invite you to celebrate with us.',
+    previewImage: 'images/wedding-invitation-preview.jpg',
+    previewAlt:
+      'Anime-style Tamil bride and groom, R. Gowshik and R. Kalai Selvi — Wedding Invitation, 12 February 2027.',
   },
   rsvp: { enabled: false, googleFormUrl: '', appsScriptUrl: '' },
   wishes: { enabled: false, appsScriptUrl: '', moderationEnabled: true },

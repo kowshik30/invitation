@@ -1,6 +1,7 @@
 /* global document */
 import { chromium } from '@playwright/test'
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import { wedding } from '../src/config/wedding.config.ts'
 const encode = async (path, mime = 'image/webp') =>
   `data:${mime};base64,${(await readFile(path)).toString('base64')}`
@@ -28,14 +29,39 @@ try {
     viewport: { width: 1200, height: 630 },
     deviceScaleFactor: 1,
   })
-  await page.setContent(
-    `<!doctype html><html><head><style>@font-face{font-family:WeddingSerif;src:url('${font}')}*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#082920;color:#f9e8c9;overflow:hidden;font-family:Georgia,serif}.landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shade{position:absolute;inset:0;background:linear-gradient(90deg,#082920fa 0%,#082920e8 36%,#08292033 75%),linear-gradient(0deg,#082920a0,transparent 45%)}.frame{position:absolute;inset:20px;border:1px solid #d4af3780}.copy{position:absolute;left:55px;top:52px;width:630px;text-align:center}.seal{white-space:nowrap;margin:auto;width:77px;height:77px;border:1px solid #d4af37;border-radius:50%;display:grid;place-items:center;color:#e7c76e;font-size:25px;font-family:WeddingSerif}.eyebrow{font:10px Arial,sans-serif;letter-spacing:5px;color:#dfc773;margin-top:23px}h1{font-family:WeddingSerif,Georgia,serif;font-size:67px;font-weight:500;line-height:1.02;color:#f4d889;margin:24px 0 0}h1 i{font-size:32px;display:block;line-height:1.3;color:#d4af37}.subtitle{font-family:WeddingSerif,Georgia,serif;font-size:28px;font-style:italic;margin-top:20px}.date{color:#f4d889;font:16px Arial,sans-serif;letter-spacing:3px;margin-top:28px}.place{font:9px Arial,sans-serif;letter-spacing:3px;color:#e6d9b7;margin-top:16px}.couple{position:absolute;height:535px;width:auto;right:41px;bottom:0;filter:drop-shadow(0 10px 18px #0006)}</style></head><body><img class="landscape" src="${landscape}"/><div class="shade"></div><div class="frame"></div><img class="couple" src="${couple}"/><div class="copy"><div class="seal">${escape(wedding.monogram.groom)} &amp; ${escape(wedding.monogram.bride)}</div><p class="eyebrow">THE WEDDING INVITATION</p><h1>${escape(wedding.groom.name.en)}<i>&amp;</i>${escape(wedding.bride.name.en)}</h1><p class="subtitle">${escape(wedding.title.en)}</p><p class="date">${escape(date.toUpperCase())}</p><p class="place">${escape(wedding.heroLocation.en)}</p></div></body></html>`,
-  )
+  // This renders the existing project artwork in an HTML sharing-card layout.
+  // Keep both faces in the central square for services that crop wide cards.
+  await page.setContent(`<!doctype html><html><head><style>
+    @font-face{font-family:WeddingSerif;src:url('${font}')}
+    *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#082920;color:#f9e8c9;overflow:hidden;font-family:Georgia,serif}
+    .landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .shade{position:absolute;inset:0;background:linear-gradient(90deg,#082920f2,#08292060 50%,#082920ed),linear-gradient(0deg,#082920c0,transparent 50%,#082920e8)}
+    .frame{position:absolute;inset:20px;border:1px solid #d4af3780}
+    .heading{position:absolute;top:38px;left:0;width:100%;text-align:center}
+    .eyebrow{font:12px Arial,sans-serif;letter-spacing:4px;color:#e9ce80;margin:0 0 7px}
+    h1{font:500 64px/1.05 WeddingSerif,Georgia,serif;color:#f4d889;margin:0}
+    .names{position:absolute;left:38px;top:242px;width:355px;text-align:center;text-shadow:0 2px 15px #082920}
+    .names p{font:500 49px/1.12 WeddingSerif,Georgia,serif;margin:0;color:#f4d889}
+    .names em{display:block;font:italic 32px WeddingSerif;color:#d4af37;margin:15px 0}
+    .date-copy{position:absolute;right:38px;top:253px;width:337px;text-align:center;text-shadow:0 2px 15px #082920}
+    .date{font:500 44px/1.15 WeddingSerif,Georgia,serif;color:#f4d889;margin:0 0 22px}
+    .place{font:12px/1.8 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;margin:0}
+    .note{font:italic 25px/1.25 WeddingSerif,Georgia,serif;margin-top:26px}
+    .couple{position:absolute;height:464px;width:auto;left:50%;transform:translateX(-50%);bottom:16px;filter:drop-shadow(0 8px 18px #0008)}
+  </style></head><body>
+    <img class="landscape" src="${landscape}" alt=""/><div class="shade"></div><div class="frame"></div>
+    <div class="heading"><p class="eyebrow">WITH LOVE, WE INVITE YOU</p><h1>Wedding Invitation</h1></div>
+    <img class="couple" src="${couple}" alt="Illustrated Tamil bride and groom"/>
+    <div class="names"><p>${escape(wedding.groom.name.en)}</p><em>&amp;</em><p>${escape(wedding.bride.name.en)}</p></div>
+    <div class="date-copy"><p class="date">${escape(date)}</p><p class="place">${escape(wedding.heroLocation.en)}</p><p class="note">${escape(wedding.title.en)}</p></div>
+  </body></html>`)
   await page.evaluate(async () => {
     await document.fonts.ready
     await Promise.all([...document.images].map((img) => img.decode()))
   })
-  await page.screenshot({ path: 'public/images/social-preview.png' })
+  const output = `public/${wedding.sharing.previewImage}`
+  await mkdir(dirname(output), { recursive: true })
+  await page.screenshot({ path: output, type: 'jpeg', quality: 86 })
 } finally {
   await browser.close()
 }
