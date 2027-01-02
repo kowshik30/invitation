@@ -1471,15 +1471,6 @@ html[lang='ta'] .event-facts p {
   max-width: 800px;
   color: #f5dfac;
 }
-.footer-names {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 29px;
-  color: #f4d68a;
-}
-.footer-names i {
-  color: #e3ba55;
-  padding: 0 8px;
-}
 .footer-date {
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -1520,10 +1511,6 @@ html[lang='ta'] .event-facts p {
 html[lang='ta'] .site-footer h2 {
   font-size: 25px;
   line-height: 2;
-}
-html[lang='ta'] .footer-names {
-  font-family: 'Noto Serif Tamil', serif;
-  font-size: 18px;
 }
 html[lang='ta'] .location-links strong {
   font-family: 'Noto Serif Tamil', serif;
@@ -2999,9 +2986,6 @@ html[lang='ta'] .opening-copy .button {
     max-width: 300px;
     line-height: 1.3;
   }
-  .footer-names {
-    font-size: 25px;
-  }
   .footer-kolam {
     width: 230px;
     top: 80px;
@@ -3259,9 +3243,6 @@ html[lang='ta'] .opening-copy .button {
   html[lang='ta'] .site-footer h2 {
     font-size: 20px;
     line-height: 2;
-  }
-  html[lang='ta'] .footer-names {
-    font-size: 15px;
   }
   html[lang='ta'] .footer-bottom a,
   html[lang='ta'] .footer-bottom button {
