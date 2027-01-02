@@ -32,7 +32,7 @@ export const wedding = {
       bride: 'திருவளர்ச்செல்வி இரா. கலைச்செல்வி',
     },
   },
-  title: { ta: 'அன்பில் மலரும் இல்லறம்', en: 'A Lifetime of Love Begins' },
+  title: { ta: 'அன்புடை நெஞ்சம் தாம் கலந்தனவே', en: 'A Lifetime of Love Begins' },
   monogram: { groom: 'G', bride: 'K' },
   heroLocation: { ta: 'திருச்சிராப்பள்ளி, தமிழ்நாடு', en: 'TIRUCHIRAPPALLI, TAMIL NADU' },
   date: '2027-02-12',

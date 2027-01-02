@@ -121,3 +121,7 @@ Validation passed: lint, strict TypeScript, 10 unit tests, build, 21 desktop/mob
 ## Closing-section names removed
 
 Removed the groom and bride name line from the final footer in both languages, along with its unused styling. The closing message, date, monogram and navigation controls remain. Lint, strict TypeScript, 10 unit tests, build and 21 desktop/mobile browser tests (one intentional duplicate skip) passed. A focused Tamil footer screenshot confirms the names are absent and the closing message/date remain visible. Changes are local and require committing/pushing to publish.
+
+## Tamil title updated
+
+Replaced the earlier Tamil title with the user's exact wording: **அன்புடை நெஞ்சம் தாம் கலந்தனவே**. Updated the centralized title and source no-JavaScript fallback. Lint, strict TypeScript, 10 unit tests, production build and 21 browser tests (one intentional duplicate skip) passed. Reviewed the new line in Tamil desktop and mobile hero screenshots. This update is local and requires committing/pushing to publish.
