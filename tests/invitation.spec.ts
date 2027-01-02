@@ -24,6 +24,8 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   ])
   await page.screenshot({ path: `test-results/opening-${testInfo.project.name}.png` })
   await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
+  await expect(page.locator('.opening-names')).not.toBeVisible()
+  await expect(page.locator('.manuscript-cover .palm-leaf-inscription')).not.toBeVisible()
   await expect(page.locator('.manuscript-cover')).toHaveAttribute('aria-hidden', 'true')
   await expect(page.locator('.manuscript-inside')).toHaveAttribute('aria-hidden', 'false')
   const verse = page.locator('.manuscript-inside .palm-leaf-verse')

@@ -3434,6 +3434,10 @@ html[lang] .opening-names {
   font-weight: 400;
   color: #e0bd63;
 }
+.is-opening .opening-names,
+.is-opening .manuscript-cover .palm-leaf-inscription {
+  visibility: hidden;
+}
 .opening-date {
   font-family: 'Noto Serif Tamil', 'Cormorant Garamond', serif;
   font-size: 13px;

@@ -69,7 +69,7 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
         </div>
         <div className="opening-heading">
           <h1 lang="en">{wedding.opening.heading}</h1>
-          <p className="opening-names" lang="en">
+          <p className="opening-names" lang="en" aria-hidden={phase}>
             <span>{groomName}</span> <em>{wedding.opening.connector}</em> <span>{brideName}</span>
           </p>
           <p className="opening-date">{t.date}</p>
