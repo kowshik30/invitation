@@ -8,7 +8,7 @@ import { Modal } from './Modal'
 import { Kolam } from './Ornaments'
 const THREAD_RELEASE_MS = 600
 const LEAF_LIFT_MS = 1400
-const QUOTE_LEAD_MS = 500
+const QUOTE_LEAD_MS = 750
 const VERSE_HOLD_MS = 1800
 type OpeningPhase = 'closed' | 'opening' | 'revealed'
 function PalmLeafInscription() {

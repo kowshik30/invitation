@@ -161,3 +161,7 @@ Updated browser coverage to check the quote is absent immediately after clicking
 Advanced the second-leaf quote by 500 ms as requested: it now appears 1.5 seconds after Open Invitation, during the final half-second of the existing 2-second cover movement. The cover still retains its own name inscription until the movement finishes. Added an isolated lower stacking layer for the inner leaf, keeping the quote beneath the moving cover. The full-reveal reading pause remains 1.8 seconds. Both pending timers are cancelled on cleanup.
 
 Browser checks now measure quote insertion against cover removal and verify an approximately half-second lead on desktop and mobile, while retaining the earlier no-quote checkpoint during the turn. Lint, strict TypeScript, 10 unit tests, build and 21 browser tests (one intentional duplicate skip) passed. Reviewed the revealed inscription screenshots. This timing adjustment is local and requires committing/pushing to publish.
+
+## Quote timing advanced another quarter second
+
+Increased the quote lead from 500 ms to 750 ms, so the verse appears 1.25 seconds after Open Invitation—another 0.25 seconds earlier. Cover movement and the final reading pause retain their timings. Updated the existing measured browser timing bounds. Lint, strict TypeScript, 10 unit tests, build and 21 desktop/mobile browser tests (one intentional duplicate skip) passed. Reviewed turn screenshots. This adjustment is local and requires committing/pushing to publish.
