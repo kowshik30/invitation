@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../hooks/useLanguage'
@@ -6,6 +6,10 @@ import { asset } from '../utils/helpers'
 import { wedding } from '../config/wedding.config'
 import { Modal } from './Modal'
 import { Kolam } from './Ornaments'
+const THREAD_RELEASE_MS = 600
+const LEAF_LIFT_MS = 1400
+const VERSE_HOLD_MS = 1800
+type OpeningPhase = 'closed' | 'opening' | 'revealed'
 function PalmLeafInscription() {
   const inscription = wedding.opening.inscription
   return (
@@ -33,24 +37,37 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
   const { t, lang, setLang } = useLanguage()
   const groomName = wedding.groom.name.en.replace(/\./g, '')
   const brideName = wedding.bride.name.en.replace(/\./g, '')
-  const [phase, setPhase] = useState(false)
+  const [phase, setPhase] = useState<OpeningPhase>('closed')
+  const phaseRef = useRef<OpeningPhase>('closed')
+  const opened = phase !== 'closed'
+  const revealed = phase === 'revealed'
   const reduced = useReducedMotion()
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
+  function revealSecondLeaf() {
+    if (phaseRef.current !== 'opening') return
+    clearTimeout(timer.current)
+    phaseRef.current = 'revealed'
+    setPhase('revealed')
+    timer.current = setTimeout(onClose, VERSE_HOLD_MS)
+  }
   function open() {
+    if (phaseRef.current !== 'closed') return
     onOpen()
     if (reduced) {
       onClose()
       return
     }
-    setPhase(true)
-    timer.current = setTimeout(onClose, 2300)
+    phaseRef.current = 'opening'
+    setPhase('opening')
+    // A fallback covers interrupted transitions; normal reveals use transitionend.
+    timer.current = setTimeout(revealSecondLeaf, THREAD_RELEASE_MS + LEAF_LIFT_MS + 100)
   }
   return (
     <Modal
       onClose={onClose}
       label={t.weddingInvitation}
-      className={`opening ${phase ? 'is-opening' : ''}`}
+      className={`opening ${opened ? 'is-opening' : ''} ${revealed ? 'is-revealed' : ''}`}
     >
       <div className="opening-backdrop" aria-hidden="true">
         <picture>
@@ -58,7 +75,7 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
           <img src={asset(wedding.artwork.opening)} alt="" />
         </picture>
       </div>
-      <div className="opening-inner">
+      <div className="opening-inner" data-opening-phase={phase}>
         <div className="opening-top">
           <span className="eyebrow">
             {lang === 'ta' ? 'ஓலைச்சுவடி அழைப்பு' : 'A PALM-LEAF INVITATION'}
@@ -69,7 +86,7 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
         </div>
         <div className="opening-heading">
           <h1 lang="en">{wedding.opening.heading}</h1>
-          <p className="opening-names" lang="en" aria-hidden={phase}>
+          <p className="opening-names" lang="en" aria-hidden={revealed}>
             <span>{groomName}</span> <em>{wedding.opening.connector}</em> <span>{brideName}</span>
           </p>
           <p className="opening-date">{t.date}</p>
@@ -92,24 +109,41 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
               <i key={i} />
             ))}
           </div>
-          <div className="manuscript">
-            <div className="manuscript-cover" aria-hidden={phase}>
-              <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
-              {!phase && <PalmLeafInscription />}
-              <div className="thread thread-a" />
-              <div className="thread thread-b" />
-            </div>
-            {phase && (
-              <div className="manuscript-inside" aria-hidden={false}>
+          <div
+            className="manuscript"
+            style={
+              {
+                '--leaf-lift-ms': `${LEAF_LIFT_MS}ms`,
+                '--thread-release-ms': `${THREAD_RELEASE_MS}ms`,
+              } as CSSProperties
+            }
+          >
+            {!revealed && (
+              <div
+                className="manuscript-cover"
+                onTransitionEnd={(event) => {
+                  if (event.target === event.currentTarget && event.propertyName === 'transform') {
+                    revealSecondLeaf()
+                  }
+                }}
+              >
                 <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
-                <PalmLeafVerse />
+                <PalmLeafInscription />
+                <div className="thread thread-a" />
+                <div className="thread thread-b" />
+              </div>
+            )}
+            {opened && (
+              <div className="manuscript-inside" aria-hidden={!revealed}>
+                <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
+                {revealed && <PalmLeafVerse />}
               </div>
             )}
           </div>
         </div>
         <div className="opening-copy">
           <p>{t.openingNote}</p>
-          <button className="button primary" onClick={open} disabled={phase}>
+          <button className="button primary" onClick={open} disabled={opened}>
             {t.open}
             <ArrowRight aria-hidden="true" size={16} />
           </button>

@@ -26,9 +26,23 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   await expect(page.locator('.palm-leaf-verse')).toHaveCount(0)
   await page.screenshot({ path: `test-results/opening-${testInfo.project.name}.png` })
   await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
+  await expect(page.locator('.opening-inner')).toHaveAttribute('data-opening-phase', 'opening')
+  await expect(inscription).toBeVisible()
+  await expect(page.locator('.palm-leaf-verse')).toHaveCount(0)
+  // Check during the real leaf movement, not just the first frame after clicking.
+  await page.waitForTimeout(950)
+  await expect(page.locator('.opening-inner')).toHaveAttribute('data-opening-phase', 'opening')
+  await expect(inscription.locator('span')).toHaveText([
+    'திருமண அழைப்பிதழ்',
+    'திருவளர்ச்செல்வன் ரெ. கௌசிக்',
+    'திருவளர்ச்செல்வி இரா. கலைச்செல்வி',
+  ])
+  await expect(page.locator('.palm-leaf-verse')).toHaveCount(0)
+  await page.screenshot({ path: `test-results/turning-olaichuvadi-${testInfo.project.name}.png` })
+  await expect(page.locator('.opening-inner')).toHaveAttribute('data-opening-phase', 'revealed')
   await expect(page.locator('.opening-names')).not.toBeVisible()
   await expect(page.locator('.manuscript-cover .palm-leaf-inscription')).toHaveCount(0)
-  await expect(page.locator('.manuscript-cover')).toHaveAttribute('aria-hidden', 'true')
+  await expect(page.locator('.manuscript-cover')).toHaveCount(0)
   await expect(page.locator('.manuscript-inside')).toHaveAttribute('aria-hidden', 'false')
   const verse = page.locator('.manuscript-inside .palm-leaf-verse')
   await expect(verse).toHaveAttribute('lang', 'ta')
