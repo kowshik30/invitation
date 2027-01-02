@@ -95,14 +95,16 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
           <div className="manuscript">
             <div className="manuscript-cover" aria-hidden={phase}>
               <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
-              <PalmLeafInscription />
+              {!phase && <PalmLeafInscription />}
               <div className="thread thread-a" />
               <div className="thread thread-b" />
             </div>
-            <div className="manuscript-inside" aria-hidden={!phase}>
-              <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
-              <PalmLeafVerse />
-            </div>
+            {phase && (
+              <div className="manuscript-inside" aria-hidden={false}>
+                <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
+                <PalmLeafVerse />
+              </div>
+            )}
           </div>
         </div>
         <div className="opening-copy">
