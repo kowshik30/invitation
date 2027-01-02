@@ -1,6 +1,18 @@
-# Supplied Mangala Isai invitation soundtrack
+# Supplied Kettimelam invitation soundtrack
 
-Active files: `mangala-isai-invitation.wav` and `../../public/audio/mangala-isai-invitation.mp3`.
+Active files: `kettimelam-invitation.wav` and `../../public/audio/kettimelam-invitation.mp3`.
+
+The user supplied `കെട്ടിമേളം  Shivaparvathi wedding  Kettimelam #Sargam_Classical #classical #shiva.mp3` from their Downloads folder and explicitly requested it replace the previous background. The source's artist tag reads **Classical Music**. This credit comes from supplied metadata; no independent ownership or license claim is made. The original file is untouched. No external recording was fetched, missing music reconstructed, or new music generated for this edit.
+
+The final soundtrack preserves the original 2.3-second Sound-generated opening cue, then includes the complete 25.205271 decoded seconds of the supplied recording. FFmpeg normalizes the recording toward -20 LUFS / -2 dBTP, adds a 100 ms entrance fade and 300 ms ending fade, and exports an audio-only 128 kbps stereo MP3. The cue has a 60 ms exit fade at the join. Embedded cover art and promotional metadata are excluded from the website export. Earlier exports remain available for cached pages; the configuration now selects the new filename.
+
+Combined WAV duration: 27.505271 seconds. PCM peak: -2.00 dBFS. RMS: -25.22 dBFS. Deployed MP3: 441,396 bytes. Both exports decode. Playback still starts only after the guest taps Open Invitation; subsequent loops start at 2.3 seconds, so only the selected recording repeats. Mute preference and video coordination are preserved.
+
+Listening is unavailable in this tool environment. Decode/levels and browser playback can be verified; check the transition, loop and volume on a physical phone before publishing.
+
+# Previous supplied Mangala Isai recording (inactive)
+
+Previous files: `mangala-isai-invitation.wav` and `../../public/audio/mangala-isai-invitation.mp3`.
 
 Background source: the user supplied `Divine Nadaswaram & Thavil Music 🙏 Traditional South Indian Mangala Isai  #shortsbeta.mp3` from their Downloads folder. Its embedded artist tag credits Sounds of India. Attribution is recorded from source metadata; no independent license or ownership claim is made. The original remains untouched. No external recording was fetched, no missing music was reconstructed, and no new music was generated for this edit.
 

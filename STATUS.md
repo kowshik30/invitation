@@ -125,3 +125,9 @@ Removed the groom and bride name line from the final footer in both languages, a
 ## Tamil title updated
 
 Replaced the earlier Tamil title with the user's exact wording: **அன்புடை நெஞ்சம் தாம் கலந்தனவே**. Updated the centralized title and source no-JavaScript fallback. Lint, strict TypeScript, 10 unit tests, production build and 21 browser tests (one intentional duplicate skip) passed. Reviewed the new line in Tamil desktop and mobile hero screenshots. This update is local and requires committing/pushing to publish.
+
+## Supplied Kettimelam background replacement
+
+Replaced the selected Mangala Isai background with the user's newly supplied Shivaparvathi wedding / Kettimelam MP3. Kept the original opening cue, then all 25.205271 decoded seconds of the new recording, with gentle normalization and short fades. Current path is `audio/kettimelam-invitation.mp3` (441,396 bytes); combined WAV duration is 27.505271 seconds, PCM peak -2.00 dBFS. The source download remains untouched. Source artist metadata reads Classical Music; provenance is recorded without asserting a license. No external recording was fetched or new music generated.
+
+Lint, strict TypeScript, all 10 unit tests, build, 21 desktop/mobile browser tests (one intentional duplicate skip), and production smoke passed. Actual native playback, cue-to-background levels, looping, mute, saved preferences, Skip and video coordination passed. Both exports decode. Listening is unavailable here; check the join, loop and device volume on a physical phone. Changes are local and require a commit/push to publish.

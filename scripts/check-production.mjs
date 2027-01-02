@@ -41,7 +41,7 @@ try {
   await page.getByRole('button', { name: 'Mute music' }).waitFor()
   assert.equal(await page.locator('.music-button').getAttribute('aria-pressed'), 'true')
   const soundtrack = await page.request.get(
-    'http://127.0.0.1:4173/invitation/audio/mangala-isai-invitation.mp3',
+    'http://127.0.0.1:4173/invitation/audio/kettimelam-invitation.mp3',
   )
   assert.equal(soundtrack.status(), 200)
   assert.match(soundtrack.headers()['content-type'] || '', /audio\//)
