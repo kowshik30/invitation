@@ -165,3 +165,9 @@ Browser checks now measure quote insertion against cover removal and verify an a
 ## Quote timing advanced another quarter second
 
 Increased the quote lead from 500 ms to 750 ms, so the verse appears 1.25 seconds after Open Invitation—another 0.25 seconds earlier. Cover movement and the final reading pause retain their timings. Updated the existing measured browser timing bounds. Lint, strict TypeScript, 10 unit tests, build and 21 desktop/mobile browser tests (one intentional duplicate skip) passed. Reviewed turn screenshots. This adjustment is local and requires committing/pushing to publish.
+
+## Opening label changed to Marriage Invitation
+
+Replaced the opening's Palm-Leaf Invitation label with **Marriage Invitation** in English and **திருமண அழைப்பிதழ்** in Tamil. The copy lives in the matching `openingLabel` translation keys. Opening animation and quote timings remain unchanged.
+
+Lint, strict TypeScript, 10 unit tests and build passed. The browser suite had 20 passing checks, one duplicate skip and an opening timeout during development edits; both focused desktop/mobile opening checks passed with the final files stable. Reviewed the updated opening screenshots. This label change is local and requires committing/pushing to publish.

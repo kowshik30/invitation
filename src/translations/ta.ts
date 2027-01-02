@@ -18,6 +18,7 @@ export const ta: Translations = {
   rsvp: 'வருகைப் பதிவு',
   location: 'வழிகாட்டி',
   open: 'அன்புடன் திறக்கவும்',
+  openingLabel: 'திருமண அழைப்பிதழ்',
   openTamil: 'Open Invitation',
   skip: 'அனிமேஷனைத் தவிர்க்க',
   openingNote: 'நம் மரபின் அழகில், நம் அன்பின் புதிய தொடக்கம்.',

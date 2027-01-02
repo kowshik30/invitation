@@ -19,6 +19,7 @@ export const en = {
   rsvp: 'RSVP',
   location: 'Getting There',
   open: 'Open Invitation',
+  openingLabel: 'Marriage Invitation',
   openTamil: 'அன்புடன் திறக்கவும்',
   skip: 'Skip animation',
   openingNote: 'A little piece of our heritage. A lifetime of our love.',

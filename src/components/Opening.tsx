@@ -92,9 +92,7 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
       </div>
       <div className="opening-inner" data-opening-phase={phase}>
         <div className="opening-top">
-          <span className="eyebrow">
-            {lang === 'ta' ? 'ஓலைச்சுவடி அழைப்பு' : 'A PALM-LEAF INVITATION'}
-          </span>
+          <span className="eyebrow">{t.openingLabel}</span>
           <button className="text-button" onClick={() => setLang(lang === 'ta' ? 'en' : 'ta')}>
             {lang === 'ta' ? 'English' : 'தமிழ்'}
           </button>
