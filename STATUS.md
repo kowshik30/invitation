@@ -107,3 +107,7 @@ Switched the active background to the user's supplied Divine Nadaswaram & Thavil
 Current configuration selects `audio/mangala-isai-invitation.mp3` (518,589 bytes); final PCM WAV duration is 32.346625 seconds, peak -2.00 dBFS. Opening, remembered mute, silent Skip/reload, video coordination and instrumental-only looping remain. Production smoke now checks the audio content type and nonempty response rather than a size threshold specific to the previous longer track.
 
 Validation passed: lint, strict TypeScript, 10 unit tests, build, 21 desktop/mobile browser tests (one intentional duplicate skip), and production smoke. MP3 decoding and levels passed. Listening remains unavailable in this environment, so check the join, loop and volume on a physical phone. The changes are local and require committing/pushing to `main` to publish.
+
+## Tamil reception place-name correction
+
+Corrected the centralized Tamil reception location to **ஏகிரிமங்கலம், திருச்சி, தமிழ்நாடு** as supplied by the user. Both the reception card and location link inherit this spelling. Lint, strict TypeScript, 10 unit tests, production build and 21 browser tests (one intentional duplicate skip) passed. Reviewed the Tamil mobile screenshot. This correction is local and requires a commit/push to publish.

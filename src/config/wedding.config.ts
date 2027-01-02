@@ -56,7 +56,7 @@ export const wedding = {
       id: 'reception',
       title: { ta: 'வரவேற்பு', en: 'Wedding Reception' },
       venue: { ta: 'அருணா மஹால்', en: 'Aruna Mahal' },
-      location: { ta: 'ஆகிரிமங்கலம், திருச்சி, தமிழ்நாடு', en: 'Aagirimangalam, Trichy, Tamil Nadu' },
+      location: { ta: 'ஏகிரிமங்கலம், திருச்சி, தமிழ்நாடு', en: 'Aagirimangalam, Trichy, Tamil Nadu' },
       start: '2027-02-12T10:00:00+05:30',
       end: '2027-02-12T13:00:00+05:30',
       mapsUrl: 'https://maps.app.goo.gl/ccYncVTjqq9KG3Lo8',
