@@ -8,6 +8,7 @@ import { Modal } from './Modal'
 import { Kolam } from './Ornaments'
 const THREAD_RELEASE_MS = 600
 const LEAF_LIFT_MS = 1400
+const QUOTE_LEAD_MS = 500
 const VERSE_HOLD_MS = 1800
 type OpeningPhase = 'closed' | 'opening' | 'revealed'
 function PalmLeafInscription() {
@@ -38,15 +39,25 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
   const groomName = wedding.groom.name.en.replace(/\./g, '')
   const brideName = wedding.bride.name.en.replace(/\./g, '')
   const [phase, setPhase] = useState<OpeningPhase>('closed')
+  const [quoteVisible, setQuoteVisible] = useState(false)
   const phaseRef = useRef<OpeningPhase>('closed')
   const opened = phase !== 'closed'
   const revealed = phase === 'revealed'
   const reduced = useReducedMotion()
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  useEffect(() => () => clearTimeout(timer.current), [])
+  const quoteTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current)
+      clearTimeout(quoteTimer.current)
+    },
+    [],
+  )
   function revealSecondLeaf() {
     if (phaseRef.current !== 'opening') return
     clearTimeout(timer.current)
+    clearTimeout(quoteTimer.current)
+    setQuoteVisible(true)
     phaseRef.current = 'revealed'
     setPhase('revealed')
     timer.current = setTimeout(onClose, VERSE_HOLD_MS)
@@ -60,6 +71,10 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
     }
     phaseRef.current = 'opening'
     setPhase('opening')
+    quoteTimer.current = setTimeout(
+      () => setQuoteVisible(true),
+      THREAD_RELEASE_MS + LEAF_LIFT_MS - QUOTE_LEAD_MS,
+    )
     // A fallback covers interrupted transitions; normal reveals use transitionend.
     timer.current = setTimeout(revealSecondLeaf, THREAD_RELEASE_MS + LEAF_LIFT_MS + 100)
   }
@@ -134,9 +149,9 @@ export function Opening({ onClose, onOpen }: { onClose: () => void; onOpen: () =
               </div>
             )}
             {opened && (
-              <div className="manuscript-inside" aria-hidden={!revealed}>
+              <div className="manuscript-inside" aria-hidden={!quoteVisible}>
                 <img className="olaichuvadi-art" src={asset(wedding.artwork.manuscript)} alt="" />
-                {revealed && <PalmLeafVerse />}
+                {quoteVisible && <PalmLeafVerse />}
               </div>
             )}
           </div>

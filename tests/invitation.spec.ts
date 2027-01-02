@@ -25,6 +25,20 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   await expect(page.locator('.manuscript-inside')).toHaveCount(0)
   await expect(page.locator('.palm-leaf-verse')).toHaveCount(0)
   await page.screenshot({ path: `test-results/opening-${testInfo.project.name}.png` })
+  const leafTimeline = await page.evaluateHandle(() => {
+    const times = { quote: 0, cover: 0 }
+    const manuscript = document.querySelector('.manuscript')!
+    const observer = new MutationObserver(() => {
+      if (!times.quote && manuscript.querySelector('.palm-leaf-verse'))
+        times.quote = performance.now()
+      if (!manuscript.querySelector('.manuscript-cover')) {
+        times.cover = performance.now()
+        observer.disconnect()
+      }
+    })
+    observer.observe(manuscript, { childList: true, subtree: true })
+    return times
+  })
   await page.getByRole('button', { name: 'அன்புடன் திறக்கவும்', exact: true }).click()
   await expect(page.locator('.opening-inner')).toHaveAttribute('data-opening-phase', 'opening')
   await expect(inscription).toBeVisible()
@@ -40,6 +54,10 @@ test('opening, languages, maps, calendars and sharing work', async ({ page }, te
   await expect(page.locator('.palm-leaf-verse')).toHaveCount(0)
   await page.screenshot({ path: `test-results/turning-olaichuvadi-${testInfo.project.name}.png` })
   await expect(page.locator('.opening-inner')).toHaveAttribute('data-opening-phase', 'revealed')
+  const quoteLead = await leafTimeline.evaluate(({ quote, cover }) => cover - quote)
+  expect(quoteLead).toBeGreaterThan(300)
+  expect(quoteLead).toBeLessThan(800)
+  await leafTimeline.dispose()
   await expect(page.locator('.opening-names')).not.toBeVisible()
   await expect(page.locator('.manuscript-cover .palm-leaf-inscription')).toHaveCount(0)
   await expect(page.locator('.manuscript-cover')).toHaveCount(0)

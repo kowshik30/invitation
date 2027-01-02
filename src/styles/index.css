@@ -3518,6 +3518,8 @@ html[lang] .opening-names {
 }
 .manuscript-inside {
   background: transparent;
+  z-index: 1;
+  isolation: isolate;
   border: 0;
   box-shadow: none;
   border-radius: 0;
